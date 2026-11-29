@@ -7,11 +7,12 @@
 | App | 已装版本 | 源里最新 | 源链接 |
 | --- | --- | --- | --- |
 | Cloudn | 1.4.1 | 1.4.2 | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/cloudn.json |
-| i短剧 | 未装 | 1.6 (build 41) | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/iduanju.json |
+| i短剧 | 未装 | 1.6 (build 47) | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/iduanju.json |
 | PiliPlus | 未装 | 2.2.1 | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/piliplus.json |
 | iPadn | 未装 | 2.3.5 | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/ipadn.json |
 | 知乎 | 未装 | 0.10.1 | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/zhihu.json |
-| Reloc | 未装 | 1.0.5 | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/reloc.json |
+| Reloc | 未装 | 1.0.7 | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/reloc.json |
+| 随身听书 | 未装 | 5.8.1 | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/ssts.json |
 
 点下面链接直接在 LiveContainer 里添加：
 
@@ -21,18 +22,20 @@
 - [添加 iPadn 源](livecontainer://source?url=https%3A%2F%2Fraw.githubusercontent.com%2FthunderfireCN%2Flivecontainer-sources%2Fmain%2Fipadn.json)
 - [添加 知乎 源](livecontainer://source?url=https%3A%2F%2Fraw.githubusercontent.com%2FthunderfireCN%2Flivecontainer-sources%2Fmain%2Fzhihu.json)
 - [添加 Reloc 源](livecontainer://source?url=https%3A%2F%2Fraw.githubusercontent.com%2FthunderfireCN%2Flivecontainer-sources%2Fmain%2Freloc.json)
+- [添加 随身听书源](livecontainer://source?url=https%3A%2F%2Fraw.githubusercontent.com%2FthunderfireCN%2Flivecontainer-sources%2Fmain%2Fssts.json)
 
 手动加：LiveContainer → 源 → 点 `+` → 粘贴上面对应链接 → 确认。
 
 ## 注意
 
-- **i短剧已加入**：上游只发预发布版，最新 1.6 build 41（2026-11-26）；包名 `com.local.STV`，最低 iOS 18.0；多源短剧 / 视频 / 漫画 / Telegram 聚合播放器，App 本身不托管任何内容。脚本对这家单独走预发布列表取带 `.ipa` 的最新版。
+- **i短剧已加入**：上游只发预发布版，最新 1.6 build 47（2026-11-28）；包名 `com.local.STV`，最低 iOS 18.0；多源短剧 / 视频 / 漫画 / Telegram 聚合播放器，App 本身不托管任何内容。脚本对这家单独走预发布列表取带 `.ipa` 的最新版。
 - **PiliPlus 已加入**：第三方哔哩哔哩客户端（Flutter 开源），最新 2.2.1（2026-11-14）；包名 `com.example.piliplus`，最低 iOS 15.0。
 - **iPadn 已加入**：上游每版发两个 IPA（标准版 + lite 版），本源只跟标准版；最新 2.3.5（2026-11-23）；包名 `app.local.iPadn`，最低 iOS 16.0；请用小号 Apple ID 登录，不要用主号。
 - **知乎 已加入**：上游官方也有自己的源，这个是仓库里的镜像，副标题跟统一格式；最新 0.10.1（2026-11-25）；包名 `com.huamurui.ZhihuMinusMinus`，最低 iOS 16.4。
-- **Reloc 已加入**：最新 1.0.5（2026-11-28）；包名 `dev.reloc.ios`，最低 iOS 16.0；使用前需先配对设备，并保持回环开启。
-- Cloudn 最低 iOS 17.0，i短剧最低 iOS 18.0，PiliPlus 最低 iOS 15.0，iPadn 最低 iOS 16.0，知乎最低 iOS 16.4，Reloc 最低 iOS 16.0。
+- **Reloc 已加入**：最新 1.0.7（2026-11-29）；包名 `dev.reloc.ios`，最低 iOS 16.0；使用前需先配对设备，并保持回环开启。
+- **随身听书已加入**：聚合听书工具，支持自定义源；最新 5.8.1（2026-11-25）；包名 `com.wang.ssts`，最低 iOS 15.0；上游仓库里没有图标文件，图标是从 IPA 里提取的，放在本仓库 `icons/ssts.png`。
+- Cloudn 最低 iOS 17.0，i短剧最低 iOS 18.0，PiliPlus 最低 iOS 15.0，iPadn 最低 iOS 16.0，知乎最低 iOS 16.4，Reloc 最低 iOS 16.0，随身听书最低 iOS 15.0。
 
 ## 自动更新
 
-每天北京时间 11:00 由 GitHub Actions 自动跑 `scripts/update_sources.py`：查六家上游仓库的最新 release，下载 IPA 核对真实包名 / 版本 / 构建号，有新版就更新对应的源文件并提交。出新版后在 LiveContainer 里刷新一下源就能看到，不用再去 GitHub 翻。
+每天北京时间 11:00 由 GitHub Actions 自动跑 `scripts/update_sources.py`：查七家上游仓库的最新 release，下载 IPA 核对真实包名 / 版本 / 构建号，有新版就更新对应的源文件并提交。出新版后在 LiveContainer 里刷新一下源就能看到，不用再去 GitHub 翻。
