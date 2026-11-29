@@ -141,6 +141,25 @@ APPS = [
             "使用前需先配对设备，并保持回环开启。"
         ),
     },
+    {
+        # 随身听书：聚合听书工具，支持自定义源。iOS 版只在正式版里
+        # 发 unsigned IPA（v5.8 起 iOS 5.8.1）。上游仓库里没有图标
+        # 文件，图标是从 IPA 里提取的，放在本仓库 icons/ssts.png。
+        "file": "ssts.json",
+        "upstream": "whykang/ssts--Android",
+        "name": "随身听书",
+        "identifier": "com.wang.ssts.source",
+        "developer": "whykang",
+        "category": "entertainment",
+        "tint": "#F97316",
+        "icon": "https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/icons/ssts.png",
+        "website": "https://github.com/whykang/ssts--Android",
+        "description": (
+            "本源由 Lyn 的公开仓库自动维护，"
+            "安装包为作者发布的未签名 IPA。"
+            "注意：包名 com.wang.ssts，最低 iOS 15.0。"
+        ),
+    },
 ]
 
 MAX_VERSIONS = 5
