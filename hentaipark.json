@@ -1,0 +1,41 @@
+{
+  "name": "HentaiPark",
+  "identifier": "com.hentaipark.hentaiPark.source",
+  "sourceURL": "https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/hentaipark.json",
+  "subtitle": "最近更新: 26/11/29，版本: V0.15.5",
+  "description": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：包名 com.hentaipark.hentaiPark，最低 iOS 15.0。",
+  "iconURL": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/main/assets/branding/app_icon.png",
+  "website": "https://github.com/twobirdsfly/Hentai-Park",
+  "tintColor": "#C06040",
+  "featuredApps": [
+    "com.hentaipark.hentaiPark"
+  ],
+  "apps": [
+    {
+      "name": "HentaiPark",
+      "bundleIdentifier": "com.hentaipark.hentaiPark",
+      "developerName": "twobirdsfly",
+      "subtitle": "最近更新: 26/11/29，版本: V0.15.5",
+      "localizedDescription": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：包名 com.hentaipark.hentaiPark，最低 iOS 15.0。",
+      "iconURL": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/main/assets/branding/app_icon.png",
+      "tintColor": "#C06040",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "0.15.5",
+          "buildVersion": "86",
+          "date": "2026-11-29T00:11:59Z",
+          "localizedDescription": "## 中文\n\n### 新功能\n- 在作品详情选择多个标签后，可在支持的站点搜索同时包含这些标签的作品；订阅入口也会随站点支持的功能显示。\n\n### 改进\n- 折叠屏和分屏布局会按可用窗口、铰链及系统栏调整；从发现页返回时可继续浏览原来的位置。\n- Windows 可从文章详情阅读正文，从游戏详情进入在线游戏或资源渠道，从角色卡打开或开始本地酒馆会话。\n- Windows 与移动端可交换阅读标注、酒馆资源、编辑历史和会话；Web 与 Android 可交换收藏分类、进度、历史、标注、订阅、酒馆、共享设置和选择导出的站点登录状态。部分项目无法恢复时会显示提示。\n\n### 修复\n- 修复 Android 视频全屏后意外转回竖屏并重新加载，以及分屏、切到后台后播放和恢复进度异常的问题。\n- 修复部分网络下媒体无法连接，以及 iOS 中文字体回退与小说排版异常的问题。\n- 修复 Windows 分发包缺少界面资源导致的启动崩溃，以及备份恢复被中断后设置、站点会话与书库状态不一致的问题。\n- Web 导出的备份会排除酒馆模型连接、参数和 API 密钥；导入旧文件时会保留本机模型配置。\n\n### 插件更新\n- E-Hentai 0.0.23、nhentai 0.0.14、禁漫天堂 0.0.13、绅士漫画 0.0.9 支持按多个标签筛选作品。\n- 51吃瓜网、黑料网、每日大赛均更新至 0.0.11，改进帖子视频解析。\n- yande.re 0.0.11、Gelbooru 0.0.11 和 HentaiHaven 0.0.6 改进作品详情读取，yande.re 同时修复原图读取。\n- 哔咔漫画 0.0.14 修复列表解析与分页判断。\n\n### 注意事项\n- 旧版 Web 备份仍可能含有模型密钥。升级不会清除旧文件中的密钥；如果文件曾对外分享，请在模型服务端更换密钥。\n\n## English\n\n### New\n- Select multiple tags on a work’s detail page to find works matching all of them on supported sites. Subscription actions also reflect each site’s capabilities.\n\n### Improvements\n- Foldable and split-screen layouts adapt to the window, hinge and system bars. Returning to Discover restores your browsing position.\n- On Windows, open the article body, launch an online game or choose a resource channel from the detail page. Character cards can open or start a local Tavern conversation.\n- Windows and mobile can exchange reading notes, Tavern resources, edit history and conversations. Web and Android can exchange favorite categories, progress, history, notes, subscriptions, Tavern data, shared settings and optional site sign-in data. Restore reports identify items the destination could not import.\n\n### Fixes\n- Fixed Android video unexpectedly switching back to portrait and reloading after entering fullscreen, and playback and resume issues in split screen or after backgrounding the app.\n- Fixed media connection failures on some networks and Chinese font fallback and novel layout issues on iOS.\n- Fixed a Windows startup crash caused by missing interface resources and inconsistent settings, site sessions and library data after an interrupted restore.\n- Web backups exclude Tavern model connections, parameters and API keys. Importing an older backup preserves the local model configuration.\n\n### Plugin updates\n- E-Hentai 0.0.23, nhentai 0.0.14, JM 0.0.13 and WNACG 0.0.9 support filtering works by multiple tags.\n- 51CG, Heiliao and MRDS have been updated to 0.0.11 with improved video parsing in posts.\n- yande.re 0.0.11, Gelbooru 0.0.11 and HentaiHaven 0.0.6 improve detail loading. yande.re also fixes loading original images.\n- Picacomic 0.0.14 fixes list parsing and pagination.\n\n### Notes\n- Older Web backups may still contain model API keys. Updating the app leaves those files intact. If you shared such a file, rotate the key with your model provider.",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.5/HentaiPark-0.15.5-86-ios-arm64-unsigned.ipa",
+          "size": 18037274,
+          "minOSVersion": "15.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}
