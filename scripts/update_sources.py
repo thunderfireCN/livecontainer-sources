@@ -160,6 +160,25 @@ APPS = [
             "注意：包名 com.wang.ssts，最低 iOS 15.0。"
         ),
     },
+    {
+        # HentaiPark：多站点漫画、图集、视频、小说与游戏聚合客户端。
+        # 上游原名 drdon1234/Hentai-Park，现为 twobirdsfly/Hentai-Park。
+        # 每版都发 unsigned IPA（ios-arm64-unsigned），是真机包。
+        "file": "hentaipark.json",
+        "upstream": "twobirdsfly/Hentai-Park",
+        "name": "HentaiPark",
+        "identifier": "com.hentaipark.hentaiPark.source",
+        "developer": "twobirdsfly",
+        "category": "entertainment",
+        "tint": "#C06040",
+        "icon": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/main/assets/branding/app_icon.png",
+        "website": "https://github.com/twobirdsfly/Hentai-Park",
+        "description": (
+            "本源由 Lyn 的公开仓库自动维护，"
+            "安装包为作者发布的未签名 IPA。"
+            "注意：包名 com.hentaipark.hentaiPark，最低 iOS 15.0。"
+        ),
+    },
 ]
 
 MAX_VERSIONS = 5
