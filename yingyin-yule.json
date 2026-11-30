@@ -1,0 +1,129 @@
+{
+  "name": "影音娱乐",
+  "identifier": "cn.thunderfire.livecontainer.yingyin-yule",
+  "sourceURL": "https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/yingyin-yule.json",
+  "subtitle": "最近更新: 26/11/30，版本: V1.0.4b5",
+  "description": "影音娱乐类合集：i短剧、PiliPlus、HentaiPark。本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。",
+  "iconURL": "https://raw.githubusercontent.com/my-name-is-alan/iDuanJu/main/STV/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+  "website": "https://github.com/thunderfireCN/livecontainer-sources",
+  "tintColor": "#2563EB",
+  "featuredApps": [
+    "com.local.STV",
+    "com.example.piliplus",
+    "com.hentaipark.hentaiPark"
+  ],
+  "apps": [
+    {
+      "name": "i短剧",
+      "bundleIdentifier": "com.local.STV",
+      "developerName": "my-name-is-alan",
+      "subtitle": "最近更新: 26/11/30，版本: V1.0.4b5",
+      "localizedDescription": "App 本身不托管任何内容，数据由设备直接向各公开站点请求。本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：上游只发预发布版，包名 com.local.STV，最低 iOS 18.0。",
+      "iconURL": "https://raw.githubusercontent.com/my-name-is-alan/iDuanJu/main/STV/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "tintColor": "#2563EB",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "1.0.4",
+          "buildVersion": "5",
+          "date": "2026-11-30T15:15:22Z",
+          "localizedDescription": "### i短剧 v1.0.4\n\n本版本全面重构并修复了 **PC 桌面端（macOS / Windows）** 与 **移动端（iOS / Android）** 的跨端体验，重点解决了移动端 `.idjbackup` 备份无法导入 PC、播放偶发黑屏与残帧、音乐与漫画交互短板、以及移动端频道排序与插件 WebView 登录等问题。\n\n#### 跨端核心修复与升级\n- **`.idjbackup` 备份 100% 跨端互通**：\n  - 修复 PC 端原先误用 Zlib 帧头导致 iOS / Android（RFC 1951 raw deflate）导出的 `.idjbackup` 无法导入的问题；同时兼容旧版 PC v1.0.3 备份与无后缀内容嗅探。\n  - 对齐 Apple 参考时间戳（`Double`）、`pluginSubscriptions` / `homeHidden` 键名，并完整互通 **四协议个人 NAS 配置** 与移动端音乐收藏，仍 100% 原样保留移动端小说等独立字段。\n  - 修复 macOS 原生文件选择器（`NSOpenPanel`）将 `.idjbackup` / `.idjplugin` 灰显不可选的问题。\n- **全局播放与弹幕偏好（四端统一）**：\n  - PC / iOS / Android 均新增全局默认视频倍速与弹幕默认设置（字号、透明度、速度、区域等），打开任意剧集自动生效。\n- **首次安装新手引导（四端覆盖）**：\n  - PC 端 3 步交互引导 + iOS / Android 首次安装引导弹窗，支持一键跳转导入插件订阅或直接还原 `.idjbackup` 跨端备份。\n\n#### PC 桌面端（macOS / Windows）全面升级\n- **短剧与短视频播放稳定性**：\n  - 修复偶发黑屏（`hwdec=auto-copy` + 软解自动回退）、切剧残留上一部画面、播放后窗口无法拖动（`WindowDragSurface`）以及 `soop` 等 fMP4/HLS 源黑屏 0 进度问题。\n  - 统一 Win / Mac 下两集智能预缓冲（可配置预载 0–3 集与一键清缓存），切集秒开不转圈。\n  - 修复弹幕乱飞与小窗边缘卡滞问题，改为固定防重叠弹道 + 内置开源思源黑体 / JetBrains Mono 固定字体（默认 20px 高清字号）。\n- **窗口管理、托盘与顶栏效率**：\n  - 新增 Windows 原生风格右上角最小化/最大化/关闭栏与跨平台系统托盘（支持「关闭最小化到托盘」、老板键静音隐藏与右键菜单）。\n  - 顶部片源栏支持滚轮直接横滑 + 左右快捷按钮 + 「管理」置顶/拖拽排序/收起弹窗。\n  - 慢网导入源显示实时耗时与进度提示；全站异步按钮补齐 loading 防连点反馈。\n- **译梦音乐台 & 四协议个人 NAS 重构**：\n  - 播放页全面升级为一体化工作台：旋转黑胶/封面切换、自动跟随滚动的多时间戳同步歌词、7 段 `libmpv` 音效均衡器（EQ）、播放模式与音量、可点击歌手/专辑跳转、快捷歌单、可拖拽排序与移除的队列。\n  - 底部 Mini Bar 支持自由拖拽位置与一键收起为边缘悬浮胶囊，看漫画绝不遮挡。\n  - 音源添加改为弹窗并补全 **Navidrome / Emby / Jellyfin / 飞牛音乐（fnOS）** 四协议直连、连通性测试与完整曲库浏览。\n  - 所有支持登录的插件统一开放账号卡片（头像 / VIP / UID / 会话数）与「扫码 + 浏览器 Cookie 导入」双登录方式。\n- **漫画、直播与表单体验重构**：\n  - 漫画阅读器改为可视区按需懒加载 + 固定占位高度（彻底消除整本闪屏剧透），新增返回、沉浸全屏（`F`）、自动滚屏（`Space`）与方向键翻页。\n  - TVBox 直播新增沉浸剧场模式（`F` 全屏、`↑↓` 换台、`C` 频道抽屉）与多直播源切换/删除。\n  - 插件/订阅/采集站、插件独立配置（参数 + 镜像域名白名单）、直播源导入统一改为清晰弹窗表单；全站页面切换增加柔和过渡动画，切 Tab 保活 + 256MB 封面图片缓存告别重复加载。\n\n#### 移动端（iOS / Android）重点修复\n- **频道管理拖拽排序重构**：移除冗余的 `↑ / ↓ / ⤒` 按钮，完整展示频道名称，支持按住右侧 `≡`（及 Android 长按整行）直接流畅拖动排序。\n- **插件登录兼容修复**：修复新版部分插件 WebView 登录页 OAuth 跳转被拦截、弹窗无法打开及父域 Cookie 未完整回传导致登录失败的问题。\n\n---\n- **iOS**：包内版本 1.0.4 build 5（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：11ce02b020d6dfe9d65b5a62b32855ca52099ea6\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46442893804",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.4-release/STV-1.0.4b5-unsigned.ipa",
+          "size": 58406958,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "1.0.3",
+          "buildVersion": "4",
+          "date": "2026-11-30T12:43:17Z",
+          "localizedDescription": "### i短剧 v1.0.3\n\n本版本正式推出全新 **PC 桌面端（macOS / Windows）**，采用 **Rust 核心引擎（`idj_core`）+ Flutter 桌面端**架构，完整对齐移动端 `v1.0.2` 插件、音乐、同步与播放协议，并纳入四端统一自动构建发版流程。\n\n#### 主要更新\n- **全新 PC 桌面端（macOS Apple Silicon `.dmg` / Windows x64 便携 `.zip`）**\n  - **纯插件空壳，零内置片源，精简无小说模块**：复用完整 `idj1` QuickJS 安全沙箱（支持 `host.cookie.get/set`、父域 `cookieShare`、AES-GCM `aad`、`roUd` PNG-HLS 解包、内联加密 HLS、CENC MP4 代理、封面 `stripes`/`aes`/`xor` 解密与 SSRF 防护），兼容 MacCMS、TVBox/M3U 直播与漫画。\n  - **真·双窗口独立悬浮播放（macOS）**：一键弹出独立于主窗口的原生 `NSPanel` 置顶悬浮窗——主窗保持大尺寸继续找剧、刷榜、查演员；悬浮窗采用 `.nonactivatingPanel` 非抢焦置顶与 `.fullScreenAuxiliary` 全屏空间穿透，支持 **🎮 游戏超置顶**、**透明度三档切换**、全背景流畅拖拽、滚轮切集、长按 `2.0×` 倍速及窗内滑出分组选集。\n  - **1:1 移动端交互播放器**：大窗与小窗全面对齐移动端 `⟲10 · ▶/⏸ · ⟳10` 居中播控、自动隐现 HUD、可拖拽进度条、弹幕安全区与 30 集分组选集。\n  - **译梦桌面音乐台 + 全局常驻 Mini Bar**：聚合 `type: \"music\"` 插件、MusicFree、洛雪自定义源与个人 Navidrome NAS，跨源回退优先走已登录音源；右下角 Mini Bar 全站常驻，点击原地展开黑胶唱机 + 双语同步歌词与播放队列，收起不切页。\n  - **黑曜石涂鸦视觉 + 14 套微光骨架屏**：暗色黑曜石 / 暖纸昼光双主题自适应，首页采用 52px 氛围光晕 + 原生 2:3 锐利海报阶梯焦点卡组，全站告别空白转圈加载。\n  - **跨端 WebDAV 与 `.idjbackup` 双向同步**：与 iOS / Android 完整互通观看进度、收藏、订阅、插件非敏感配置/Cookie/账号及 MusicFree 音源。\n- **GitHub Actions 四端统一发版**\n  - 推送 `v*` 标签自动并行构建 **iOS IPA + Android APK + macOS DMG + Windows ZIP**，校验签名、包完整性与 `SHA256SUMS.txt` 后原子发布。\n\n---\n- **iOS**：包内版本 1.0.3 build 4（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：ab2260f11a4c71a46740de2891f749b7853210b5\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46417465176",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.3-release/STV-1.0.3b4-unsigned.ipa",
+          "size": 58362661,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "1.6",
+          "buildVersion": "47",
+          "date": "2026-11-28T17:17:08Z",
+          "localizedDescription": "### 更新内容\n\n- **全新「听歌 / 音乐」模块（双端 100% 直连上游，零代理服务器）**：\n  - 支持网易云音乐、QQ 音乐、酷狗音乐、汽水音乐四源聚合搜索、榜单、无损/高品音质切换、歌词同步（含逐字 KRC 解析与 HTML 实体解码）、私人 FM、每日推荐与个性化推荐歌单。\n  - 支持四平台账号登录（含修复汽水音乐扫码 404 问题，改为直连 `scan_login` 码并多跳采集登录 Cookie）与云端歌单自动同步。\n  - 顶部主推升级为 5 张可左右滑动轮播卡片，并严格按「音源开关」过滤首页推荐、私人 FM、榜单与搜索。\n  - 全面优化播放页封面/歌词切换流畅度与瞬时定位，隔离 60fps 旋转动画避免高频重绘卡顿。\n- **修复小说目录直接跳转指定章节白屏卡死（双端）**：\n  - iOS 上下滚动及图文章节改用滑动章节窗口（$O(1)$ 瞬时切章，避免全书 `LazyVStack` 遍历排版与并发书源线程风暴）；翻页模式（仿真/滑动/覆盖/无动画）复用 `UIPageViewController` 并包裹无动画事务，修复动画冲突与覆盖拖拽状态残留；优化大章节网络书缓存迁移至 $O(1)$。\n  - Android 切章立即取消前序慢加载，防止空正文卸载阅读器，并修复滚动模式跳转后 `scrollTarget` 卡死与失败重试问题。\n- **Legado 书源完整能力对齐与红果扫码登录（双端）**：\n  - 补全书源 JS 扩展、替换规则、限流、段评、字体解密、调试工具及红果短剧 Web/扫码登录体验。\n- **平板横屏与全局播放器体验优化（双端）**：\n  - 适配平板沉浸式界面，修复 iOS 播放黑屏与音频丢失问题。\n\n---\n包内版本为 1.6 build 47。IPA 未签名（最低 iOS 16），请自行重签侧载。\n\n请选择 Assets 中的 APK / IPA，不要下载 Source code。SHA-256 见附件。\n构建源码：2b55e886b496abaaf2c5c4cd33dab80e673a6793\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46167694049",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.6b47/STV-1.6b47-unsigned.ipa",
+          "size": 57771555,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "1.6",
+          "buildVersion": "41",
+          "date": "2026-11-26T14:44:55Z",
+          "localizedDescription": "i短剧 iOS 1.6b41 (v1.6b41)\n\n包内版本为 1.6 build 41。IPA 未签名（最低 iOS 16），请自行重签侧载。\n\n请选择 Assets 中的 APK / IPA，不要下载 Source code。SHA-256 见附件。\n构建源码：2fe0b4969274cca1eccd8697af1a6f4fe82ddb4f\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/45838169992",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.6b41/STV-1.6b41-unsigned.ipa",
+          "size": 54330260,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "1.6",
+          "buildVersion": "36",
+          "date": "2026-11-25T06:06:26Z",
+          "localizedDescription": "### 更新内容\n\n- 新增红果站源搜索关键词联想功能（防抖、取消旧请求、点击直接进入剧集详情页）及首页搜索来源透传（#35）。\n- 修复搜索页返回时重置已切换站源、联想列表键盘弹出不可滚动及首尾空格处理问题。\n- 默认播放内核改回系统播放器（`AVPlayer`），恢复所有剧集原生画中画（小窗）播放；如需杜比视界/DTS/ASS 字幕仍可在「我的 → 片源管理」手动切换为 MPVKit。\n\n包内版本为 1.6 build 36，直接发布已验证产物。IPA 未签名，最低 iOS 18，请自行重签侧载。\n\n构建源码：585a3d654253422981a93b7a4f948697ffae458b\n构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/45554380076",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.6b36-pipfix/STV-1.6b36-unsigned.ipa",
+          "size": 47462734,
+          "minOSVersion": "16.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "PiliPlus",
+      "bundleIdentifier": "com.example.piliplus",
+      "developerName": "bggRGjQaUbCoE",
+      "subtitle": "最近更新: 26/11/14，版本: V2.2.1",
+      "localizedDescription": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：包名 com.example.piliplus，最低 iOS 15.0。",
+      "iconURL": "https://raw.githubusercontent.com/bggRGjQaUbCoE/PiliPlus/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "tintColor": "#FB7299",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "2.2.1",
+          "buildVersion": "5655",
+          "date": "2026-11-14T08:11:53Z",
+          "localizedDescription": "支持管理粉丝勋章\r\n支持进入直播间自动佩戴对应粉丝牌，默认关\r\n动态支持查看全文 https://github.com/bggRGjQaUbCoE/PiliPlus/issues/3420#issuecomment-6716986635\r\n支持更新已缓存视频的合集信息\r\n支持缓存/更新视频字幕、分段信息、音量均衡信息\r\n支持桌面端推荐 #3463 by @liaolon\r\n直播画中画、媒体通知添加刷新、弹幕显示按钮\r\n直播支持上报心跳、观看直播增加亲密度 #2073\r\n楼中楼评论支持线程式显示、保存评论链 #3351 by @My-Responsitories\r\n\r\n修复 bug\r\n修复音视频音频焦点问题 #2702\r\n修复部分视频评论显示不全 #3504\r\n修复私信失效卡片显示 #3481 by @HChaZZY\r\n修复动态详情页刷新指示器 #3477 by @PYH0809\r\n修复 iOS 登录验证码验证 #3484 by @ngbyspy\r\n修复 iOS 直播全屏底部边距 #3499 by @freejool\r\n修复 #3553 by @Tobiichi-Origuchi\r\n修复乐播旧控制地址导致的投屏失败 #3507 by @TG-Twilight\r\n修复 niri 退出画中画导致鼠标操作异常 #3471 by @Tobiichi-Origuchi\r\n修复播放器音量超过 100% 后的削波失真 #3448 by @No-World co-by @My-Responsitories",
+          "downloadURL": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.1/PiliPlus_ios_2.2.1%2B5655.ipa",
+          "size": 25053075,
+          "minOSVersion": "15.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "HentaiPark",
+      "bundleIdentifier": "com.hentaipark.hentaiPark",
+      "developerName": "twobirdsfly",
+      "subtitle": "最近更新: 26/11/29，版本: V0.15.5",
+      "localizedDescription": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：包名 com.hentaipark.hentaiPark，最低 iOS 15.0。",
+      "iconURL": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/main/assets/branding/app_icon.png",
+      "tintColor": "#C06040",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "0.15.5",
+          "buildVersion": "86",
+          "date": "2026-11-29T00:11:59Z",
+          "localizedDescription": "## 中文\n\n### 新功能\n- 在作品详情选择多个标签后，可在支持的站点搜索同时包含这些标签的作品；订阅入口也会随站点支持的功能显示。\n\n### 改进\n- 折叠屏和分屏布局会按可用窗口、铰链及系统栏调整；从发现页返回时可继续浏览原来的位置。\n- Windows 可从文章详情阅读正文，从游戏详情进入在线游戏或资源渠道，从角色卡打开或开始本地酒馆会话。\n- Windows 与移动端可交换阅读标注、酒馆资源、编辑历史和会话；Web 与 Android 可交换收藏分类、进度、历史、标注、订阅、酒馆、共享设置和选择导出的站点登录状态。部分项目无法恢复时会显示提示。\n\n### 修复\n- 修复 Android 视频全屏后意外转回竖屏并重新加载，以及分屏、切到后台后播放和恢复进度异常的问题。\n- 修复部分网络下媒体无法连接，以及 iOS 中文字体回退与小说排版异常的问题。\n- 修复 Windows 分发包缺少界面资源导致的启动崩溃，以及备份恢复被中断后设置、站点会话与书库状态不一致的问题。\n- Web 导出的备份会排除酒馆模型连接、参数和 API 密钥；导入旧文件时会保留本机模型配置。\n\n### 插件更新\n- E-Hentai 0.0.23、nhentai 0.0.14、禁漫天堂 0.0.13、绅士漫画 0.0.9 支持按多个标签筛选作品。\n- 51吃瓜网、黑料网、每日大赛均更新至 0.0.11，改进帖子视频解析。\n- yande.re 0.0.11、Gelbooru 0.0.11 和 HentaiHaven 0.0.6 改进作品详情读取，yande.re 同时修复原图读取。\n- 哔咔漫画 0.0.14 修复列表解析与分页判断。\n\n### 注意事项\n- 旧版 Web 备份仍可能含有模型密钥。升级不会清除旧文件中的密钥；如果文件曾对外分享，请在模型服务端更换密钥。\n\n## English\n\n### New\n- Select multiple tags on a work’s detail page to find works matching all of them on supported sites. Subscription actions also reflect each site’s capabilities.\n\n### Improvements\n- Foldable and split-screen layouts adapt to the window, hinge and system bars. Returning to Discover restores your browsing position.\n- On Windows, open the article body, launch an online game or choose a resource channel from the detail page. Character cards can open or start a local Tavern conversation.\n- Windows and mobile can exchange reading notes, Tavern resources, edit history and conversations. Web and Android can exchange favorite categories, progress, history, notes, subscriptions, Tavern data, shared settings and optional site sign-in data. Restore reports identify items the destination could not import.\n\n### Fixes\n- Fixed Android video unexpectedly switching back to portrait and reloading after entering fullscreen, and playback and resume issues in split screen or after backgrounding the app.\n- Fixed media connection failures on some networks and Chinese font fallback and novel layout issues on iOS.\n- Fixed a Windows startup crash caused by missing interface resources and inconsistent settings, site sessions and library data after an interrupted restore.\n- Web backups exclude Tavern model connections, parameters and API keys. Importing an older backup preserves the local model configuration.\n\n### Plugin updates\n- E-Hentai 0.0.23, nhentai 0.0.14, JM 0.0.13 and WNACG 0.0.9 support filtering works by multiple tags.\n- 51CG, Heiliao and MRDS have been updated to 0.0.11 with improved video parsing in posts.\n- yande.re 0.0.11, Gelbooru 0.0.11 and HentaiHaven 0.0.6 improve detail loading. yande.re also fixes loading original images.\n- Picacomic 0.0.14 fixes list parsing and pagination.\n\n### Notes\n- Older Web backups may still contain model API keys. Updating the app leaves those files intact. If you shared such a file, rotate the key with your model provider.",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.5/HentaiPark-0.15.5-86-ios-arm64-unsigned.ipa",
+          "size": 18037274,
+          "minOSVersion": "15.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}
