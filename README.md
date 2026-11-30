@@ -2,13 +2,13 @@
 
 给 LiveContainer 用的 AltStore 格式源，和 INSAV、iPadn 官方源一个格式。加到 LiveContainer 的「源」里就能直接点安装 / 更新，不用再去 GitHub 翻。
 
-## 分类源（推荐：三个链接，覆盖全部八个 App）
+## 分类源（推荐：三个链接，覆盖全部九个 App）
 
 按类别分了三个源，加这三个就行，页面不长；以后加新 App 会按类别放进对应的源里。
 
 | 分类 | 包含 | 源链接 |
 | --- | --- | --- |
-| 影音娱乐 | i短剧、PiliPlus、HentaiPark | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/yingyin-yule.json |
+| 影音娱乐 | i短剧、PiliPlus、HentaiPark、GuoApp | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/yingyin-yule.json |
 | 阅读听书 | 随身听书、知乎 | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/yuedu-tingshu.json |
 | 实用工具 | Cloudn、iPadn、Reloc | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/shiyong-gongju.json |
 
@@ -32,6 +32,7 @@
 | Reloc | 未装 | 1.0.7 | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/reloc.json |
 | 随身听书 | 未装 | 5.8.1 | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/ssts.json |
 | HentaiPark | 0.15.4 | 0.15.5 | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/hentaipark.json |
+| GuoApp | 2.0.4 | 2.0.5 | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/guoapp.json |
 
 点下面链接直接在 LiveContainer 里添加：
 
@@ -43,6 +44,7 @@
 - [添加 Reloc 源](livecontainer://source?url=https%3A%2F%2Fraw.githubusercontent.com%2FthunderfireCN%2Flivecontainer-sources%2Fmain%2Freloc.json)
 - [添加 随身听书源](livecontainer://source?url=https%3A%2F%2Fraw.githubusercontent.com%2FthunderfireCN%2Flivecontainer-sources%2Fmain%2Fssts.json)
 - [添加 HentaiPark 源](livecontainer://source?url=https%3A%2F%2Fraw.githubusercontent.com%2FthunderfireCN%2Flivecontainer-sources%2Fmain%2Fhentaipark.json)
+- [添加 GuoApp 源](livecontainer://source?url=https%3A%2F%2Fraw.githubusercontent.com%2FthunderfireCN%2Flivecontainer-sources%2Fmain%2Fguoapp.json)
 
 手动加：LiveContainer → 源 → 点 `+` → 粘贴上面对应链接 → 确认。
 
@@ -55,8 +57,9 @@
 - **Reloc 已加入**：最新 1.0.7（2026-11-29）；包名 `dev.reloc.ios`，最低 iOS 16.0；使用前需先配对设备，并保持回环开启。
 - **随身听书已加入**：聚合听书工具，支持自定义源；最新 5.8.1（2026-11-25）；包名 `com.wang.ssts`，最低 iOS 15.0；上游仓库里没有图标文件，图标是从 IPA 里提取的，放在本仓库 `icons/ssts.png`。
 - **HentaiPark 已加入**：多站点漫画、图集、视频、小说与游戏聚合客户端；最新 0.15.5（2026-11-29）；包名 `com.hentaipark.hentaiPark`，最低 iOS 15.0；上游原名 drdon1234/Hentai-Park，现为 twobirdsfly/Hentai-Park；每版都发未签名 IPA（ios-arm64-unsigned），是真机包。
-- Cloudn 最低 iOS 17.0，i短剧最低 iOS 18.0，PiliPlus 最低 iOS 15.0，iPadn 最低 iOS 16.0，知乎最低 iOS 16.4，Reloc 最低 iOS 16.0，随身听书最低 iOS 15.0，HentaiPark 最低 iOS 15.0。
+- **GuoApp 已加入**：Flutter 多端独立影视应用；最新 2.0.5（2026-11-30）；包名 `com.yingshib.xg`，最低 iOS 15.1；上游每版都发未签名 IPA（ios-unsigned），是真机包。
+- Cloudn 最低 iOS 17.0，i短剧最低 iOS 18.0，PiliPlus 最低 iOS 15.0，iPadn 最低 iOS 16.0，知乎最低 iOS 16.4，Reloc 最低 iOS 16.0，随身听书最低 iOS 15.0，HentaiPark 最低 iOS 15.0，GuoApp 最低 iOS 15.1。
 
 ## 自动更新
 
-每天北京时间 11:00 由 GitHub Actions 自动跑 `scripts/update_sources.py`：查八家上游仓库的最新 release，下载 IPA 核对真实包名 / 版本 / 构建号，有新版就更新对应的源文件并提交；三个分类源也由同一脚本从单源文件合并生成，跟着一起更新。出新版后在 LiveContainer 里刷新一下源就能看到，不用再去 GitHub 翻。
+每天北京时间 11:00 由 GitHub Actions 自动跑 `scripts/update_sources.py`：查九家上游仓库的最新 release，下载 IPA 核对真实包名 / 版本 / 构建号，有新版就更新对应的源文件并提交；三个分类源也由同一脚本从单源文件合并生成，跟着一起更新。出新版后在 LiveContainer 里刷新一下源就能看到，不用再去 GitHub 翻。
