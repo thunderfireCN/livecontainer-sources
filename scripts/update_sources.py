@@ -182,6 +182,24 @@ APPS = [
             "注意：包名 com.hentaipark.hentaiPark，最低 iOS 15.0。"
         ),
     },
+    {
+        # GuoApp：Flutter 多端独立影视应用。上游每版都发 unsigned IPA
+        #（ios-unsigned），是真机包。
+        "file": "guoapp.json",
+        "upstream": "Xanerix/guoapp",
+        "name": "GuoApp",
+        "identifier": "com.yingshib.xg.source",
+        "developer": "Xanerix",
+        "category": "entertainment",
+        "tint": "#5B8DEF",
+        "icon": "https://raw.githubusercontent.com/Xanerix/guoapp/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+        "website": "https://github.com/Xanerix/guoapp",
+        "description": (
+            "本源由 Lyn 的公开仓库自动维护，"
+            "安装包为作者发布的未签名 IPA。"
+            "注意：包名 com.yingshib.xg，最低 iOS 15.1。"
+        ),
+    },
 ]
 
 # Category sources (confirmed by Lyn 2026-12-01). Each category merges its
@@ -198,7 +216,7 @@ CATEGORIES = [
         "file": "yingyin-yule.json",
         "name": "影音娱乐",
         "identifier": "cn.thunderfire.livecontainer.yingyin-yule",
-        "members": ["iduanju.json", "piliplus.json", "hentaipark.json"],
+        "members": ["iduanju.json", "piliplus.json", "hentaipark.json", "guoapp.json"],
     },
     {
         "file": "yuedu-tingshu.json",
