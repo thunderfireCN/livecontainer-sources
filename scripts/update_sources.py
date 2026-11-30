@@ -18,6 +18,9 @@ the change is noted in the new version's description.
 version: "最近更新：YY/MM/DD，版本：VX.Y.Z". No purpose words: the
 owner knows what each app is for.
 - Writes <app>.json in the repo root. Safe to re-run: no change, no rewrite.
+- Also rebuilds the three category sources (yingyin-yule.json,
+yuedu-tingshu.json, shiyong-gongju.json) by merging the per-app files on
+disk, so the daily sync keeps them fresh too.
 """
 
 import json
@@ -181,6 +184,36 @@ APPS = [
     },
 ]
 
+# Category sources (confirmed by Lyn 2026-12-01). Each category merges its
+# member apps' single-app JSONs into one source file, so LiveContainer
+# only needs three sources instead of eight.
+#   影音娱乐： i短剧 / PiliPlus / HentaiPark
+#   阅读听书： 随身听书 / 知乎
+#   实用工具： Cloudn / iPadn / Reloc
+# Adding a new app later: add its single-app entry to APPS first, then add
+# its file to the matching category's "members" list here. The daily sync
+# rebuilds the category files from the per-app files on disk.
+CATEGORIES = [
+    {
+        "file": "yingyin-yule.json",
+        "name": "影音娱乐",
+        "identifier": "cn.thunderfire.livecontainer.yingyin-yule",
+        "members": ["iduanju.json", "piliplus.json", "hentaipark.json"],
+    },
+    {
+        "file": "yuedu-tingshu.json",
+        "name": "阅读听书",
+        "identifier": "cn.thunderfire.livecontainer.yuedu-tingshu",
+        "members": ["ssts.json", "zhihu.json"],
+    },
+    {
+        "file": "shiyong-gongju.json",
+        "name": "实用工具",
+        "identifier": "cn.thunderfire.livecontainer.shiyong-gongju",
+        "members": ["cloudn.json", "ipadn.json", "reloc.json"],
+    },
+]
+
 MAX_VERSIONS = 5
 MAX_BODY_CHARS = 3000
 
@@ -293,6 +326,67 @@ def build_source(app, bundle, versions):
     }
 
 
+def build_category_sources(root):
+    """Build the three category sources by merging member apps' single-app
+    JSONs from disk. The category subtitle is the newest member's subtitle
+    (house format); per-app entries are copied verbatim, versions included.
+    Idempotent: rewrites a file only when its content differs.
+    """
+    for cat in CATEGORIES:
+        apps = []
+        newest_subtitle = ""
+        newest_date = ""
+        for member_file in cat["members"]:
+            path = os.path.join(root, member_file)
+            if not os.path.exists(path):
+                print(f"[{cat['name']}] member {member_file} missing, skipped")
+                continue
+            with open(path, encoding="utf-8") as fh:
+                src = json.load(fh)
+            member_apps = src.get("apps", [])
+            if not member_apps:
+                continue
+            apps.append(member_apps[0])
+            vers = member_apps[0].get("versions", [])
+            if vers and vers[0].get("date", "") > newest_date:
+                newest_date = vers[0]["date"]
+                newest_subtitle = src.get("subtitle", "")
+        if not apps:
+            print(f"[{cat['name']}] no members, skipped")
+            continue
+        first = apps[0]
+        names = "、".join(a["name"] for a in apps)
+        source = {
+            "name": cat["name"],
+            "identifier": cat["identifier"],
+            "sourceURL": f"{RAW_BASE}/{cat['file']}",
+            "subtitle": newest_subtitle,
+            "description": (
+                f"{cat['name']}类合集：{names}。"
+                "本源由 Lyn 的公开仓库自动维护，"
+                "安装包为作者发布的未签名 IPA。"
+            ),
+            "iconURL": first.get("iconURL", ""),
+            "website": f"https://github.com/{REPO}",
+            "tintColor": first.get("tintColor", ""),
+            "featuredApps": [a["bundleIdentifier"] for a in apps],
+            "apps": apps,
+            "news": [],
+        }
+        path = os.path.join(root, cat["file"])
+        existing = None
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                existing = json.load(fh)
+        if existing == source:
+            print(f"[{cat['name']}] already up to date")
+            continue
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(source, fh, ensure_ascii=False, indent=2)
+            fh.write("\n")
+        print(f"[{cat['name']}] wrote {len(apps)} apps")
+
+
 def main():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     changed = []
@@ -370,6 +464,7 @@ def main():
             print(f"[{app['name']}] wrote {info['version']} ({info['build']}) "
                   f"bundle {info['bundle']} size {asset['size']}")
             changed.append(app["file"])
+    build_category_sources(root)
     print("changed:", changed if changed else "none")
     if succeeded == 0:
         print("ERROR: no app could be checked, all upstreams failed")
