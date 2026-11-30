@@ -2,7 +2,7 @@
   "name": "i短剧",
   "identifier": "com.local.stv.source",
   "sourceURL": "https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/iduanju.json",
-  "subtitle": "最近更新: 26/11/30，版本: V1.0.3b4",
+  "subtitle": "最近更新: 26/11/30，版本: V1.0.4b5",
   "description": "App 本身不托管任何内容，数据由设备直接向各公开站点请求。本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：上游只发预发布版，包名 com.local.STV，最低 iOS 18.0。",
   "iconURL": "https://raw.githubusercontent.com/my-name-is-alan/iDuanJu/main/STV/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
   "website": "https://github.com/my-name-is-alan/iDuanJu",
@@ -15,12 +15,21 @@
       "name": "i短剧",
       "bundleIdentifier": "com.local.STV",
       "developerName": "my-name-is-alan",
-      "subtitle": "最近更新: 26/11/30，版本: V1.0.3b4",
+      "subtitle": "最近更新: 26/11/30，版本: V1.0.4b5",
       "localizedDescription": "App 本身不托管任何内容，数据由设备直接向各公开站点请求。本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：上游只发预发布版，包名 com.local.STV，最低 iOS 18.0。",
       "iconURL": "https://raw.githubusercontent.com/my-name-is-alan/iDuanJu/main/STV/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
       "tintColor": "#2563EB",
       "category": "entertainment",
       "versions": [
+        {
+          "version": "1.0.4",
+          "buildVersion": "5",
+          "date": "2026-11-30T15:15:22Z",
+          "localizedDescription": "### i短剧 v1.0.4\n\n本版本全面重构并修复了 **PC 桌面端（macOS / Windows）** 与 **移动端（iOS / Android）** 的跨端体验，重点解决了移动端 `.idjbackup` 备份无法导入 PC、播放偶发黑屏与残帧、音乐与漫画交互短板、以及移动端频道排序与插件 WebView 登录等问题。\n\n#### 跨端核心修复与升级\n- **`.idjbackup` 备份 100% 跨端互通**：\n  - 修复 PC 端原先误用 Zlib 帧头导致 iOS / Android（RFC 1951 raw deflate）导出的 `.idjbackup` 无法导入的问题；同时兼容旧版 PC v1.0.3 备份与无后缀内容嗅探。\n  - 对齐 Apple 参考时间戳（`Double`）、`pluginSubscriptions` / `homeHidden` 键名，并完整互通 **四协议个人 NAS 配置** 与移动端音乐收藏，仍 100% 原样保留移动端小说等独立字段。\n  - 修复 macOS 原生文件选择器（`NSOpenPanel`）将 `.idjbackup` / `.idjplugin` 灰显不可选的问题。\n- **全局播放与弹幕偏好（四端统一）**：\n  - PC / iOS / Android 均新增全局默认视频倍速与弹幕默认设置（字号、透明度、速度、区域等），打开任意剧集自动生效。\n- **首次安装新手引导（四端覆盖）**：\n  - PC 端 3 步交互引导 + iOS / Android 首次安装引导弹窗，支持一键跳转导入插件订阅或直接还原 `.idjbackup` 跨端备份。\n\n#### PC 桌面端（macOS / Windows）全面升级\n- **短剧与短视频播放稳定性**：\n  - 修复偶发黑屏（`hwdec=auto-copy` + 软解自动回退）、切剧残留上一部画面、播放后窗口无法拖动（`WindowDragSurface`）以及 `soop` 等 fMP4/HLS 源黑屏 0 进度问题。\n  - 统一 Win / Mac 下两集智能预缓冲（可配置预载 0–3 集与一键清缓存），切集秒开不转圈。\n  - 修复弹幕乱飞与小窗边缘卡滞问题，改为固定防重叠弹道 + 内置开源思源黑体 / JetBrains Mono 固定字体（默认 20px 高清字号）。\n- **窗口管理、托盘与顶栏效率**：\n  - 新增 Windows 原生风格右上角最小化/最大化/关闭栏与跨平台系统托盘（支持「关闭最小化到托盘」、老板键静音隐藏与右键菜单）。\n  - 顶部片源栏支持滚轮直接横滑 + 左右快捷按钮 + 「管理」置顶/拖拽排序/收起弹窗。\n  - 慢网导入源显示实时耗时与进度提示；全站异步按钮补齐 loading 防连点反馈。\n- **译梦音乐台 & 四协议个人 NAS 重构**：\n  - 播放页全面升级为一体化工作台：旋转黑胶/封面切换、自动跟随滚动的多时间戳同步歌词、7 段 `libmpv` 音效均衡器（EQ）、播放模式与音量、可点击歌手/专辑跳转、快捷歌单、可拖拽排序与移除的队列。\n  - 底部 Mini Bar 支持自由拖拽位置与一键收起为边缘悬浮胶囊，看漫画绝不遮挡。\n  - 音源添加改为弹窗并补全 **Navidrome / Emby / Jellyfin / 飞牛音乐（fnOS）** 四协议直连、连通性测试与完整曲库浏览。\n  - 所有支持登录的插件统一开放账号卡片（头像 / VIP / UID / 会话数）与「扫码 + 浏览器 Cookie 导入」双登录方式。\n- **漫画、直播与表单体验重构**：\n  - 漫画阅读器改为可视区按需懒加载 + 固定占位高度（彻底消除整本闪屏剧透），新增返回、沉浸全屏（`F`）、自动滚屏（`Space`）与方向键翻页。\n  - TVBox 直播新增沉浸剧场模式（`F` 全屏、`↑↓` 换台、`C` 频道抽屉）与多直播源切换/删除。\n  - 插件/订阅/采集站、插件独立配置（参数 + 镜像域名白名单）、直播源导入统一改为清晰弹窗表单；全站页面切换增加柔和过渡动画，切 Tab 保活 + 256MB 封面图片缓存告别重复加载。\n\n#### 移动端（iOS / Android）重点修复\n- **频道管理拖拽排序重构**：移除冗余的 `↑ / ↓ / ⤒` 按钮，完整展示频道名称，支持按住右侧 `≡`（及 Android 长按整行）直接流畅拖动排序。\n- **插件登录兼容修复**：修复新版部分插件 WebView 登录页 OAuth 跳转被拦截、弹窗无法打开及父域 Cookie 未完整回传导致登录失败的问题。\n\n---\n- **iOS**：包内版本 1.0.4 build 5（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：11ce02b020d6dfe9d65b5a62b32855ca52099ea6\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46442893804",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.4-release/STV-1.0.4b5-unsigned.ipa",
+          "size": 58406958,
+          "minOSVersion": "16.0"
+        },
         {
           "version": "1.0.3",
           "buildVersion": "4",
@@ -55,15 +64,6 @@
           "localizedDescription": "### 更新内容\n\n- 新增红果站源搜索关键词联想功能（防抖、取消旧请求、点击直接进入剧集详情页）及首页搜索来源透传（#35）。\n- 修复搜索页返回时重置已切换站源、联想列表键盘弹出不可滚动及首尾空格处理问题。\n- 默认播放内核改回系统播放器（`AVPlayer`），恢复所有剧集原生画中画（小窗）播放；如需杜比视界/DTS/ASS 字幕仍可在「我的 → 片源管理」手动切换为 MPVKit。\n\n包内版本为 1.6 build 36，直接发布已验证产物。IPA 未签名，最低 iOS 18，请自行重签侧载。\n\n构建源码：585a3d654253422981a93b7a4f948697ffae458b\n构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/45554380076",
           "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.6b36-pipfix/STV-1.6b36-unsigned.ipa",
           "size": 47462734,
-          "minOSVersion": "16.0"
-        },
-        {
-          "version": "1.6",
-          "buildVersion": "30",
-          "date": "2026-11-23T08:14:21Z",
-          "localizedDescription": "# i短剧 1.6b30 播放器热修（Android 黑屏无声修复 + iOS 无感切集优化）\n\n### Android 热修\n- **修复部分机型播放红果黑屏无声**：\n  - 移除双并发 `ExoPlayer`（`standbyPlayer`）与第二个 `TextureView`，改为单 `ExoPlayer` + 后台异步首帧 `Bitmap` 无缝交接，彻底消除双硬解实例抢占解码器/音频焦点的问题；\n  - `EpisodeCache` 首帧抽取改为后台异步执行，不再阻塞起播；\n  - 仅在开启超分锐化或 SDR→HDR 时才挂载 `VideoFrameProcessor` GL 管线，默认播放走原生硬件直出，并恢复 `2s / 2.5s` 安全预缓存间隔。\n\n### iOS 体验优化\n- **切集无闪烁 & 去 Toast**：\n  - 切集时保持当前播控显隐状态不变，不再强制弹出/闪烁底部进度条与播控栏，也不再清空 `tech` / `videoSize`；\n  - 移除切集时的「第 X 集」Toast 弹窗；\n  - 首帧交接增加 `90ms` 渲染缓冲（`revealedIndex`），等 `MPVMetalLayer` 送显第 0 帧后再揭开首帧图，消除切集瞬间黑闪。\n\nIPA 为未签名包，需要自行重签后安装。Android 包使用项目现有分发签名。\n\n---\n包内版本为 1.6 build 30。IPA 未签名（最低 iOS 18），请自行重签侧载。\n\n请选择 Assets 中的 APK / IPA，不要下载 Source code。SHA-256 见附件。\n构建源码：ae2560251a8325c1cb7ffbe50207b744591a738d\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/45134094130",
-          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.6b30-player-hotfix/STV-1.6b30-unsigned.ipa",
-          "size": 47198163,
           "minOSVersion": "16.0"
         }
       ],
