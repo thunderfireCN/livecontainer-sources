@@ -33,6 +33,7 @@
 | 随身听书 | 未装 | 5.8.1 | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/ssts.json |
 | HentaiPark | 0.15.4 | 0.15.5 | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/hentaipark.json |
 | GuoApp | 2.0.4 | 2.0.5 | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/guoapp.json |
+| D2R Mobile | — | 2.3.7 (build 27.1) | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/d2r-mobile.json |
 
 点下面链接直接在 LiveContainer 里添加：
 
@@ -58,8 +59,9 @@
 - **随身听书已加入**：聚合听书工具，支持自定义源；最新 5.8.1（2026-11-25）；包名 `com.wang.ssts`，最低 iOS 15.0；上游仓库里没有图标文件，图标是从 IPA 里提取的，放在本仓库 `icons/ssts.png`。
 - **HentaiPark 已加入**：多站点漫画、图集、视频、小说与游戏聚合客户端；最新 0.15.5（2026-11-29）；包名 `com.hentaipark.hentaiPark`，最低 iOS 15.0；上游原名 drdon1234/Hentai-Park，现为 twobirdsfly/Hentai-Park；每版都发未签名 IPA（ios-arm64-unsigned），是真机包。
 - **GuoApp 已加入**：Flutter 多端独立影视应用；最新 2.0.5（2026-11-30）；包名 `com.yingshib.xg`，最低 iOS 15.1；上游每版都发未签名 IPA（ios-unsigned），是真机包。
+- **D2R Mobile 已加入**：直接给 SideStore 用的单源，不进 LiveContainer 分类源；最新 2.3.7 build 27.1（2026-12-03）；包名 `org.d2rmobile.app`，最低 iOS 26.0；上游每版发标准版和 `-ios18` 版两个 IPA，本源只跟 iOS 26+ 标准版。
 - Cloudn 最低 iOS 17.0，i短剧最低 iOS 18.0，PiliPlus 最低 iOS 15.0，iPadn 最低 iOS 16.0，知乎最低 iOS 16.4，Reloc 最低 iOS 16.0，随身听书最低 iOS 15.0，HentaiPark 最低 iOS 15.0，GuoApp 最低 iOS 15.1。
 
 ## 自动更新
 
-每天北京时间 11:00 由 GitHub Actions 自动跑 `scripts/update_sources.py`：查九家上游仓库的最新 release，下载 IPA 核对真实包名 / 版本 / 构建号，有新版就更新对应的源文件并提交；三个分类源也由同一脚本从单源文件合并生成，跟着一起更新。出新版后在 LiveContainer 里刷新一下源就能看到，不用再去 GitHub 翻。
+每天北京时间 11:00 由 GitHub Actions 自动跑 `scripts/update_sources.py`：查十家上游仓库的最新 release，下载 IPA 核对真实包名 / 版本 / 构建号，有新版就更新对应的源文件并提交；三个分类源也由同一脚本从单源文件合并生成，跟着一起更新。出新版后在 LiveContainer / SideStore 里刷新一下源就能看到，不用再去 GitHub 翻。
