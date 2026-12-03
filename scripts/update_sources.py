@@ -200,6 +200,27 @@ APPS = [
             "注意：包名 com.yingshib.xg，最低 iOS 15.1。"
         ),
     },
+    {
+        # D2R Mobile：直接给 SideStore 用的单源，不进 LiveContainer 分类源。
+        # 上游每版发两个 IPA：标准版给 iOS 26+，-ios18 版给 iOS 18–25；
+        # 这里只跟标准版。副标题带 build 号，区分同版本的不同构建。
+        "file": "d2r-mobile.json",
+        "upstream": "jiayx/d2r-mobile-build",
+        "asset_exclude_substr": "-ios18",
+        "version_template": "V{version}-build.{build}",
+        "name": "D2R Mobile",
+        "identifier": "org.d2rmobile.app.source",
+        "developer": "jiayx",
+        "category": "games",
+        "tint": "#B91C1C",
+        "icon": "https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/icons/d2r-mobile.png",
+        "website": "https://github.com/jiayx/d2r-mobile-build",
+        "description": (
+            "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。"
+            "注意：包名 org.d2rmobile.app，最低 iOS 26.0；"
+            "需使用配套 Data。"
+        ),
+    },
 ]
 
 # Category sources (confirmed by Lyn 2026-12-01). Each category merges its
