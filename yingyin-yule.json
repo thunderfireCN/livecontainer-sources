@@ -2,7 +2,6 @@
   "name": "影音娱乐",
   "identifier": "cn.thunderfire.livecontainer.yingyin-yule",
   "sourceURL": "https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/yingyin-yule.json",
-  "subtitle": "最近更新: 26/12/02，版本: V1.0.11b12",
   "description": "影音娱乐类合集：i短剧、PiliPlus、HentaiPark、GuoApp。本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。",
   "iconURL": "https://raw.githubusercontent.com/my-name-is-alan/iDuanJu/main/STV/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
   "website": "https://github.com/thunderfireCN/livecontainer-sources",
