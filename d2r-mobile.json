@@ -1,0 +1,41 @@
+{
+  "name": "D2R Mobile",
+  "identifier": "org.d2rmobile.app.source",
+  "sourceURL": "https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/d2r-mobile.json",
+  "subtitle": "最近更新: 26/12/03，版本: V2.3.7-build.27.1",
+  "description": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：包名 org.d2rmobile.app，最低 iOS 26.0；需使用配套 Data。",
+  "iconURL": "https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/icons/d2r-mobile.png",
+  "website": "https://github.com/jiayx/d2r-mobile-build",
+  "tintColor": "#B91C1C",
+  "featuredApps": [
+    "org.d2rmobile.app"
+  ],
+  "apps": [
+    {
+      "name": "D2R Mobile",
+      "bundleIdentifier": "org.d2rmobile.app",
+      "developerName": "jiayx",
+      "subtitle": "最近更新: 26/12/03，版本: V2.3.7-build.27.1",
+      "localizedDescription": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：包名 org.d2rmobile.app，最低 iOS 26.0；需使用配套 Data。",
+      "iconURL": "https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/icons/d2r-mobile.png",
+      "tintColor": "#B91C1C",
+      "category": "games",
+      "versions": [
+        {
+          "version": "2.3.7",
+          "buildVersion": "27.1",
+          "date": "2026-12-03T05:41:09Z",
+          "localizedDescription": "[English](#english) | [简体中文](#简体中文)\n\n## English\n\nSource: `145aed2d86fc1e4124d1208541d56f6eb4d75569`.\n\n- iOS 26 and later: `D2RMobile-v2.3.7-build.27.1.ipa`.\n- iOS 18–25: `D2RMobile-v2.3.7-build.27.1-ios18.ipa`.\n\nSign and install with [Sideloadly](https://sideloadly.io/), [iloader](https://iloader.app/), [AltStore Classic](https://faq.altstore.io/altstore-classic/your-altstore), [SideStore](https://sidestore.io/).\n\nUse matching Data and, for A14–A16 devices, the Legacy Device Pack for this game version. Imported matching resources can be reused. Metal shaders are included precompiled. This build has not been tested on a physical device.\n\nFor downloads and installation, see the [README](https://github.com/jiayx/d2r-mobile-build/blob/main/README.md).\n\n---\n\n## 简体中文\n\n源码：`145aed2d86fc1e4124d1208541d56f6eb4d75569`。\n\n- iOS 26 及以上：`D2RMobile-v2.3.7-build.27.1.ipa`。\n- iOS 18–25：`D2RMobile-v2.3.7-build.27.1-ios18.ipa`。\n\n使用 [Sideloadly](https://sideloadly.io/)、[iloader](https://iloader.app/)、[AltStore Classic](https://faq.altstore.io/altstore-classic/your-altstore)、[SideStore](https://sidestore.io/) 签名安装。\n\n使用配套 Data；A14–A16 设备另需 Legacy Device Pack。已导入的相同资源可以继续复用。包内已包含预编译 Metal 着色器。此构建未进行真机测试。\n\n下载和安装方式见[中文 README](https://github.com/jiayx/d2r-mobile-build/blob/main/README.zh-CN.md)。",
+          "downloadURL": "https://github.com/jiayx/d2r-mobile-build/releases/download/v2.3.7-build.27.1/D2RMobile-v2.3.7-build.27.1.ipa",
+          "size": 161145627,
+          "minOSVersion": "26.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}
