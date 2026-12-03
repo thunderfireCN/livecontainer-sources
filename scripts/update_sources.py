@@ -14,9 +14,11 @@ minOS from its Info.plist. The tag alone is never trusted.
 - Prepends a new version entry when (version, build) is new; keeps the
 newest 5 versions. If the bundle ID changed, the app entry is updated and
 the change is noted in the new version's description.
-- The subtitle (source-level and app-level) is generated from the newest
-version: "最近更新：YY/MM/DD，版本：VX.Y.Z". No purpose words: the
-owner knows what each app is for.
+- The subtitle (source-level and app-level, per-app sources only) is
+generated from the newest version: "最近更新：YY/MM/DD，版本：VX.Y.Z".
+No purpose words: the owner knows what each app is for. The three
+category sources carry no subtitle at all (owner, 2026-12-03): they are
+collections, and he taps in to see the member apps himself.
 - Writes <app>.json in the repo root. Safe to re-run: no change, no rewrite.
 - Also rebuilds the three category sources (yingyin-yule.json,
 yuedu-tingshu.json, shiyong-gongju.json) by merging the per-app files on
@@ -367,14 +369,12 @@ def build_source(app, bundle, versions):
 
 def build_category_sources(root):
     """Build the three category sources by merging member apps' single-app
-    JSONs from disk. The category subtitle is the newest member's subtitle
-    (house format); per-app entries are copied verbatim, versions included.
+    JSONs from disk. Category sources carry no subtitle (owner,
+    2026-12-03); per-app entries are copied verbatim, versions included.
     Idempotent: rewrites a file only when its content differs.
     """
     for cat in CATEGORIES:
         apps = []
-        newest_subtitle = ""
-        newest_date = ""
         for member_file in cat["members"]:
             path = os.path.join(root, member_file)
             if not os.path.exists(path):
@@ -386,10 +386,6 @@ def build_category_sources(root):
             if not member_apps:
                 continue
             apps.append(member_apps[0])
-            vers = member_apps[0].get("versions", [])
-            if vers and vers[0].get("date", "") > newest_date:
-                newest_date = vers[0]["date"]
-                newest_subtitle = src.get("subtitle", "")
         if not apps:
             print(f"[{cat['name']}] no members, skipped")
             continue
@@ -399,7 +395,6 @@ def build_category_sources(root):
             "name": cat["name"],
             "identifier": cat["identifier"],
             "sourceURL": f"{RAW_BASE}/{cat['file']}",
-            "subtitle": newest_subtitle,
             "description": (
                 f"{cat['name']}类合集：{names}。"
                 "本源由 Lyn 的公开仓库自动维护，"
