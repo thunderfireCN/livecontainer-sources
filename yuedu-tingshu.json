@@ -2,7 +2,6 @@
   "name": "阅读听书",
   "identifier": "cn.thunderfire.livecontainer.yuedu-tingshu",
   "sourceURL": "https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/yuedu-tingshu.json",
-  "subtitle": "最近更新: 26/11/25，版本: V0.10.1",
   "description": "阅读听书类合集：随身听书、知乎。本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。",
   "iconURL": "https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/icons/ssts.png",
   "website": "https://github.com/thunderfireCN/livecontainer-sources",
