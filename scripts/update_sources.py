@@ -206,9 +206,14 @@ APPS = [
         # D2R Mobile：直接给 SideStore 用的单源，不进 LiveContainer 分类源。
         # 上游每版发两个 IPA：标准版给 iOS 26+，-ios18 版给 iOS 18–25；
         # 这里只跟标准版。副标题带 build 号，区分同版本的不同构建。
+        # 上游还交错发 tvOS/macOS 版 release，/releases/latest 经常指向
+        # 它们（macOS 版没有 IPA），所以扫描 release 列表找第一个带
+        # iOS 标准版 IPA 的（2026-12-04 实测 latest 是 macOS 版，
+        # 源因此没更新到 2.3.8）。
         "file": "d2r-mobile.json",
         "upstream": "jiayx/d2r-mobile-build",
-        "asset_exclude_substr": "-ios18",
+        "scan_releases": True,
+        "asset_exclude_substr": ["-ios18", "-tvos", "-macos"],
         "version_template": "V{version}-build.{build}",
         "name": "D2R Mobile",
         "identifier": "org.d2rmobile.app.source",
@@ -287,12 +292,16 @@ def read_ipa_info(ipa_path):
 
 def pick_ipa(app, assets):
     """First .ipa asset, skipping names containing asset_exclude_substr
-    (e.g. iPadn ships a '-lite-' variant alongside the standard build).
+    (a string or list of strings; e.g. iPadn ships a '-lite-' variant
+    alongside the standard build).
     """
     cands = [a for a in assets if a["name"].lower().endswith(".ipa")]
     excl = app.get("asset_exclude_substr")
     if excl:
-        cands = [a for a in cands if excl not in a["name"]]
+        if isinstance(excl, str):
+            excl = [excl]
+        cands = [a for a in cands
+                 if not any(e in a["name"] for e in excl)]
     return cands[0] if cands else None
 
 
@@ -300,10 +309,11 @@ def fetch_release(app):
     """Return (release, ipa_asset) for an app.
 
     Normal repos use /releases/latest. Prerelease-only repos (iDuanJu)
-    need the releases list, scanned newest-first for the first release
-    carrying a .ipa asset.
+    and repos whose latest release may be another platform's build
+    (D2R Mobile: tvOS/macOS) need the releases list, scanned
+    newest-first for the first release carrying a matching .ipa asset.
     """
-    if app.get("prerelease"):
+    if app.get("prerelease") or app.get("scan_releases"):
         rels = api_get(f"https://api.github.com/repos/{app['upstream']}/releases?per_page=10")
         for rel in rels:
             asset = pick_ipa(app, rel.get("assets", []))
