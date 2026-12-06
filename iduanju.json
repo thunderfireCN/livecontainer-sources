@@ -2,7 +2,7 @@
   "name": "i短剧",
   "identifier": "com.local.stv.source",
   "sourceURL": "https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/iduanju.json",
-  "subtitle": "最近更新: 26/12/04，版本: V1.0.13b14",
+  "subtitle": "最近更新: 26/12/06，版本: V1.0.15b16",
   "description": "App 本身不托管任何内容，数据由设备直接向各公开站点请求。本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：上游只发预发布版，包名 com.local.STV，最低 iOS 18.0。",
   "iconURL": "https://raw.githubusercontent.com/my-name-is-alan/iDuanJu/main/STV/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
   "website": "https://github.com/my-name-is-alan/iDuanJu",
@@ -15,12 +15,21 @@
       "name": "i短剧",
       "bundleIdentifier": "com.local.STV",
       "developerName": "my-name-is-alan",
-      "subtitle": "最近更新: 26/12/04，版本: V1.0.13b14",
+      "subtitle": "最近更新: 26/12/06，版本: V1.0.15b16",
       "localizedDescription": "App 本身不托管任何内容，数据由设备直接向各公开站点请求。本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：上游只发预发布版，包名 com.local.STV，最低 iOS 18.0。",
       "iconURL": "https://raw.githubusercontent.com/my-name-is-alan/iDuanJu/main/STV/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
       "tintColor": "#2563EB",
       "category": "entertainment",
       "versions": [
+        {
+          "version": "1.0.15",
+          "buildVersion": "16",
+          "date": "2026-12-06T08:59:51Z",
+          "localizedDescription": "### i短剧 v1.0.15\n\n本版本为热修版本，重点修复 **WebDAV Sync v2 大体积书源/附件同步时触发 OOM（`本机同步段无法生成：Failed to allocate ... until OOM`）** 与峰值内存放大问题。\n\n#### Sync v2 同步内存优化与 OOM 修复（Android / iOS）\n- **消除 `prefs` 段全量深拷贝**：修复 Android `SyncV2Archive.prefsOf()` 与 iOS `Sync2Archive.prefsData()` 先序列化整份含数十 MB Base64 书源/插件/附件的归档再删字段导致的巨额单次连续内存分配，改为仅按顶层 `prefs` 键浅拷贝后规范化编码。\n- **压低 Android 双向同步峰值堆内存**：\n  - `SyncV2Flow` 按阶段拆分协程帧，完成远端合并恢复后立即释放云端 `remote.root`，完成分段后立即释放本机归档 `root`，避免多份大附件同时常驻堆内。\n  - `SyncMergeSession.localDoc()` 仅提取三方合并所需字段，跳过未读取的插件/小说/TVBox 附件；Sync v2 导出直接跳过默认排除的 `novel-local.txt` 与 TVBox `.jar` 文件（本地手动 `.idjbackup` 备份不受影响）。\n  - `IdjsFileSet.encode()` 改为预先计算精确字节数并一次性分配单个输出缓冲区，消除大文件集写入时的反复翻倍扩容拷贝。\n  - 为 Android 清单启用 `android:largeHeap=\"true\"`，提高重度书源与多插件用户的同步内存余量。\n\n---\n- **iOS**：包内版本 1.0.15 build 16（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：1079a25dfdc1d99ea4c38d9c86298290d755f64a\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/47628585730",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.15-release/STV-1.0.15b16-unsigned.ipa",
+          "size": 60637483,
+          "minOSVersion": "16.0"
+        },
         {
           "version": "1.0.13",
           "buildVersion": "14",
@@ -55,15 +64,6 @@
           "localizedDescription": "### i短剧 v1.0.3\n\n本版本正式推出全新 **PC 桌面端（macOS / Windows）**，采用 **Rust 核心引擎（`idj_core`）+ Flutter 桌面端**架构，完整对齐移动端 `v1.0.2` 插件、音乐、同步与播放协议，并纳入四端统一自动构建发版流程。\n\n#### 主要更新\n- **全新 PC 桌面端（macOS Apple Silicon `.dmg` / Windows x64 便携 `.zip`）**\n  - **纯插件空壳，零内置片源，精简无小说模块**：复用完整 `idj1` QuickJS 安全沙箱（支持 `host.cookie.get/set`、父域 `cookieShare`、AES-GCM `aad`、`roUd` PNG-HLS 解包、内联加密 HLS、CENC MP4 代理、封面 `stripes`/`aes`/`xor` 解密与 SSRF 防护），兼容 MacCMS、TVBox/M3U 直播与漫画。\n  - **真·双窗口独立悬浮播放（macOS）**：一键弹出独立于主窗口的原生 `NSPanel` 置顶悬浮窗——主窗保持大尺寸继续找剧、刷榜、查演员；悬浮窗采用 `.nonactivatingPanel` 非抢焦置顶与 `.fullScreenAuxiliary` 全屏空间穿透，支持 **🎮 游戏超置顶**、**透明度三档切换**、全背景流畅拖拽、滚轮切集、长按 `2.0×` 倍速及窗内滑出分组选集。\n  - **1:1 移动端交互播放器**：大窗与小窗全面对齐移动端 `⟲10 · ▶/⏸ · ⟳10` 居中播控、自动隐现 HUD、可拖拽进度条、弹幕安全区与 30 集分组选集。\n  - **译梦桌面音乐台 + 全局常驻 Mini Bar**：聚合 `type: \"music\"` 插件、MusicFree、洛雪自定义源与个人 Navidrome NAS，跨源回退优先走已登录音源；右下角 Mini Bar 全站常驻，点击原地展开黑胶唱机 + 双语同步歌词与播放队列，收起不切页。\n  - **黑曜石涂鸦视觉 + 14 套微光骨架屏**：暗色黑曜石 / 暖纸昼光双主题自适应，首页采用 52px 氛围光晕 + 原生 2:3 锐利海报阶梯焦点卡组，全站告别空白转圈加载。\n  - **跨端 WebDAV 与 `.idjbackup` 双向同步**：与 iOS / Android 完整互通观看进度、收藏、订阅、插件非敏感配置/Cookie/账号及 MusicFree 音源。\n- **GitHub Actions 四端统一发版**\n  - 推送 `v*` 标签自动并行构建 **iOS IPA + Android APK + macOS DMG + Windows ZIP**，校验签名、包完整性与 `SHA256SUMS.txt` 后原子发布。\n\n---\n- **iOS**：包内版本 1.0.3 build 4（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：ab2260f11a4c71a46740de2891f749b7853210b5\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46417465176",
           "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.3-release/STV-1.0.3b4-unsigned.ipa",
           "size": 58362661,
-          "minOSVersion": "16.0"
-        },
-        {
-          "version": "1.6",
-          "buildVersion": "47",
-          "date": "2026-11-28T17:17:08Z",
-          "localizedDescription": "### 更新内容\n\n- **全新「听歌 / 音乐」模块（双端 100% 直连上游，零代理服务器）**：\n  - 支持网易云音乐、QQ 音乐、酷狗音乐、汽水音乐四源聚合搜索、榜单、无损/高品音质切换、歌词同步（含逐字 KRC 解析与 HTML 实体解码）、私人 FM、每日推荐与个性化推荐歌单。\n  - 支持四平台账号登录（含修复汽水音乐扫码 404 问题，改为直连 `scan_login` 码并多跳采集登录 Cookie）与云端歌单自动同步。\n  - 顶部主推升级为 5 张可左右滑动轮播卡片，并严格按「音源开关」过滤首页推荐、私人 FM、榜单与搜索。\n  - 全面优化播放页封面/歌词切换流畅度与瞬时定位，隔离 60fps 旋转动画避免高频重绘卡顿。\n- **修复小说目录直接跳转指定章节白屏卡死（双端）**：\n  - iOS 上下滚动及图文章节改用滑动章节窗口（$O(1)$ 瞬时切章，避免全书 `LazyVStack` 遍历排版与并发书源线程风暴）；翻页模式（仿真/滑动/覆盖/无动画）复用 `UIPageViewController` 并包裹无动画事务，修复动画冲突与覆盖拖拽状态残留；优化大章节网络书缓存迁移至 $O(1)$。\n  - Android 切章立即取消前序慢加载，防止空正文卸载阅读器，并修复滚动模式跳转后 `scrollTarget` 卡死与失败重试问题。\n- **Legado 书源完整能力对齐与红果扫码登录（双端）**：\n  - 补全书源 JS 扩展、替换规则、限流、段评、字体解密、调试工具及红果短剧 Web/扫码登录体验。\n- **平板横屏与全局播放器体验优化（双端）**：\n  - 适配平板沉浸式界面，修复 iOS 播放黑屏与音频丢失问题。\n\n---\n包内版本为 1.6 build 47。IPA 未签名（最低 iOS 16），请自行重签侧载。\n\n请选择 Assets 中的 APK / IPA，不要下载 Source code。SHA-256 见附件。\n构建源码：2b55e886b496abaaf2c5c4cd33dab80e673a6793\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46167694049",
-          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.6b47/STV-1.6b47-unsigned.ipa",
-          "size": 57771555,
           "minOSVersion": "16.0"
         }
       ],
