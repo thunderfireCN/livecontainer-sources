@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: update-sources
@@ -21,13 +22,36 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
+      - name: Skip if a run already succeeded today (Beijing)
+        id: guard
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PYEOF'
+          import json,os,urllib.request
+          from datetime import datetime,timezone,timedelta
+          bj=datetime.now(timezone(timedelta(hours=8)))
+          start=bj.replace(hour=0,minute=0,second=0,microsecond=0).astimezone(timezone.utc)
+          req=urllib.request.Request(
+            f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/update-sources.yml/runs?per_page=20&created=>={start.strftime('%Y-%m-%dT%H:%M:%SZ')}",
+            headers={'Authorization':f"Bearer {os.environ['GH_TOKEN']}",'Accept':'application/vnd.github+json'})
+          runs=json.load(urllib.request.urlopen(req))['workflow_runs']
+          ok=any(r['id']!=int(os.environ['GITHUB_RUN_ID']) and r['status']=='completed' and r['conclusion']=='success' for r in runs)
+          print('already succeeded today' if ok else 'no successful run yet today')
+          open(os.environ['GITHUB_OUTPUT'],'a').write(f"skip={'true' if ok else 'false'}\n")
+          PYEOF
       - uses: actions/checkout@v4
+        if: steps.guard.outputs.skip != 'true'
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != 'true'
         with:
           python-version: '3.12'
       - name: Regenerate source JSONs from upstream releases
+        if: steps.guard.outputs.skip != 'true'
         run: python3 scripts/update_sources.py
       - name: Commit if changed
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
