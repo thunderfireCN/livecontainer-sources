@@ -2,7 +2,7 @@
   "name": "实用工具",
   "identifier": "cn.thunderfire.livecontainer.shiyong-gongju",
   "sourceURL": "https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/shiyong-gongju.json",
-  "description": "实用工具类合集：Cloudn、iPadn、Reloc。本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。",
+  "description": "实用工具类合集：Cloudn、iPadn。本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。",
   "iconURL": "https://raw.githubusercontent.com/mengangs/Cloudn/main/docs/assets/icon-light.png",
   "website": "https://github.com/thunderfireCN/livecontainer-sources",
   "tintColor": "#EA580C",
