@@ -2,7 +2,7 @@
   "name": "HentaiPark",
   "identifier": "com.hentaipark.hentaiPark.source",
   "sourceURL": "https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/hentaipark.json",
-  "subtitle": "最近更新: 26/12/05，版本: V0.15.6",
+  "subtitle": "最近更新: 26/12/07，版本: V0.16.1",
   "description": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：包名 com.hentaipark.hentaiPark，最低 iOS 15.0。",
   "iconURL": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/main/assets/branding/app_icon.png",
   "website": "https://github.com/twobirdsfly/Hentai-Park",
@@ -15,12 +15,21 @@
       "name": "HentaiPark",
       "bundleIdentifier": "com.hentaipark.hentaiPark",
       "developerName": "twobirdsfly",
-      "subtitle": "最近更新: 26/12/05，版本: V0.15.6",
+      "subtitle": "最近更新: 26/12/07，版本: V0.16.1",
       "localizedDescription": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：包名 com.hentaipark.hentaiPark，最低 iOS 15.0。",
       "iconURL": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/main/assets/branding/app_icon.png",
       "tintColor": "#C06040",
       "category": "entertainment",
       "versions": [
+        {
+          "version": "0.16.1",
+          "buildVersion": "90",
+          "date": "2026-12-07T17:03:44Z",
+          "localizedDescription": "## 中文\n\n### 新功能\n\n- 每个站点都可以单独设置 User-Agent、添加 HTTPS 请求头和手动导入 Cookie。\n\n### 修复\n\n- 修复 iOS 打开 91 视频等站点时，完成原站验证后仍无法重新读取内容的问题。\n- 修复 SWAG 短视频在原生播放器中可能一直停在首帧或无法起播的问题。\n\n## English\n\n### New\n\n- Each site now has settings for a custom User-Agent, HTTPS request headers, and manual cookie import.\n\n### Fixes\n\n- Fixed an issue on iOS where content from sites such as 91porn could still fail to load after completing site verification.\n- Fixed SWAG short videos getting stuck on the first frame or failing to start in the native player.",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.16.1/HentaiPark-0.16.1-90-ios-arm64-unsigned.ipa",
+          "size": 15545295,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "0.15.6",
           "buildVersion": "87",
