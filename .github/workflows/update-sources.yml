@@ -2,11 +2,12 @@ name: Update sources
 
 on:
   schedule:
-    # Beijing 11:07 / 12:07 / 14:07. Off the top of the hour and repeated:
-    # GitHub delays/drops scheduled runs under load, script is idempotent.
-    - cron: '7 3 * * *'
-    - cron: '7 4 * * *'
-    - cron: '7 6 * * *'
+    # Beijing 03:07 / 04:07 / 06:07 (= 19:07 / 20:07 / 22:07 UTC previous day).
+    # Off the top of the hour and repeated: GitHub delays/drops scheduled
+    # runs under load, script is idempotent.
+    - cron: '7 19 * * *'
+    - cron: '7 20 * * *'
+    - cron: '7 22 * * *'
   workflow_dispatch:
 
 permissions:
