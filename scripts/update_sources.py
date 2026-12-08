@@ -131,22 +131,6 @@ APPS = [
         ),
     },
     {
-        "file": "reloc.json",
-        "upstream": "Reukix/Reloc",
-        "name": "Reloc",
-        "identifier": "dev.reloc.ios.source",
-        "developer": "Reukix",
-        "category": "utilities",
-        "tint": "#4AA3E8",
-        "icon": "https://raw.githubusercontent.com/Reukix/Reloc/main/Reloc/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
-        "website": "https://github.com/Reukix/Reloc",
-        "description": (
-            "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。"
-            "注意：包名 dev.reloc.ios，最低 iOS 16.0；"
-            "使用前需先配对设备，并保持回环开启。"
-        ),
-    },
-    {
         # 随身听书：聚合听书工具，支持自定义源。iOS 版只在正式版里
         # 发 unsigned IPA（v5.8 起 iOS 5.8.1）。上游仓库里没有图标
         # 文件，图标是从 IPA 里提取的，放在本仓库 icons/ssts.png。
@@ -235,7 +219,7 @@ APPS = [
 # only needs three sources instead of eight.
 #   影音娱乐： i短剧 / PiliPlus / HentaiPark
 #   阅读听书： 随身听书 / 知乎
-#   实用工具： Cloudn / iPadn / Reloc
+#   实用工具： Cloudn / iPadn
 # Adding a new app later: add its single-app entry to APPS first, then add
 # its file to the matching category's "members" list here. The daily sync
 # rebuilds the category files from the per-app files on disk.
@@ -256,7 +240,7 @@ CATEGORIES = [
         "file": "shiyong-gongju.json",
         "name": "实用工具",
         "identifier": "cn.thunderfire.livecontainer.shiyong-gongju",
-        "members": ["cloudn.json", "ipadn.json", "reloc.json"],
+        "members": ["cloudn.json", "ipadn.json"],
     },
 ]
 
