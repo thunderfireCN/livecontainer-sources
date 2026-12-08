@@ -2,11 +2,19 @@ name: Update sources
 
 on:
   schedule:
-    - cron: '0 3 * * *'  # 11:00 Beijing every day
+    # Beijing 11:07 / 12:07 / 14:07. Off the top of the hour and repeated:
+    # GitHub delays/drops scheduled runs under load, script is idempotent.
+    - cron: '7 3 * * *'
+    - cron: '7 4 * * *'
+    - cron: '7 6 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-sources
+  cancel-in-progress: false
 
 jobs:
   update:
