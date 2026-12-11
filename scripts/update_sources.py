@@ -212,6 +212,23 @@ APPS = [
             "需使用配套 Data。"
         ),
     },
+    {
+        # APP：IPA/TestFlight 工具类应用（pxx917144686/APP），
+        # 每版发 APP_x.y.z.ipa 未签名包，另有 APP.zip 忽略。
+        "file": "app.json",
+        "upstream": "pxx917144686/APP",
+        "name": "APP",
+        "identifier": "com.pxx917144686.app.source",
+        "developer": "pxx917144686",
+        "category": "utilities",
+        "tint": "#0A84FF",
+        "icon": "https://raw.githubusercontent.com/pxx917144686/APP/main/APP/Resources/Assets.xcassets/AppIcon.appiconset/1024.png",
+        "website": "https://github.com/pxx917144686/APP",
+        "description": (
+            "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。"
+            "注意：包名 com.pxx917144686.App，最低 iOS 17.0。"
+        ),
+    },
 ]
 
 # Category sources (confirmed by Lyn 2026-12-01). Each category merges its
@@ -219,7 +236,7 @@ APPS = [
 # only needs three sources instead of eight.
 #   影音娱乐： i短剧 / PiliPlus / HentaiPark
 #   阅读听书： 随身听书 / 知乎
-#   实用工具： Cloudn / iPadn
+#   实用工具： Cloudn / iPadn / APP
 # Adding a new app later: add its single-app entry to APPS first, then add
 # its file to the matching category's "members" list here. The daily sync
 # rebuilds the category files from the per-app files on disk.
@@ -240,7 +257,7 @@ CATEGORIES = [
         "file": "shiyong-gongju.json",
         "name": "实用工具",
         "identifier": "cn.thunderfire.livecontainer.shiyong-gongju",
-        "members": ["cloudn.json", "ipadn.json"],
+        "members": ["cloudn.json", "ipadn.json", "app.json"],
     },
 ]
 
