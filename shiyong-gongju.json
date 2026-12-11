@@ -2,13 +2,14 @@
   "name": "实用工具",
   "identifier": "cn.thunderfire.livecontainer.shiyong-gongju",
   "sourceURL": "https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/shiyong-gongju.json",
-  "description": "实用工具类合集：Cloudn、iPadn。本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。",
+  "description": "实用工具类合集：Cloudn、iPadn、APP。本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。",
   "iconURL": "https://raw.githubusercontent.com/mengangs/Cloudn/main/docs/assets/icon-light.png",
   "website": "https://github.com/thunderfireCN/livecontainer-sources",
   "tintColor": "#EA580C",
   "featuredApps": [
     "com.mengangs.Cloudn",
-    "app.local.iPadn"
+    "app.local.iPadn",
+    "com.pxx917144686.App"
   ],
   "apps": [
     {
@@ -81,6 +82,31 @@
           "downloadURL": "https://github.com/mengangs/ipadn/releases/download/v2.3.3/iPadn-2.3.3-unsigned.ipa",
           "size": 49810722,
           "minOSVersion": "16.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "APP",
+      "bundleIdentifier": "com.pxx917144686.App",
+      "developerName": "pxx917144686",
+      "subtitle": "最近更新: 26/12/11，版本: V3.1.3",
+      "localizedDescription": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：包名 com.pxx917144686.App，最低 iOS 17.0。",
+      "iconURL": "https://raw.githubusercontent.com/pxx917144686/APP/main/APP/Resources/Assets.xcassets/AppIcon.appiconset/1024.png",
+      "tintColor": "#0A84FF",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "3.1.3",
+          "buildVersion": "1",
+          "date": "2026-12-11T09:14:34Z",
+          "localizedDescription": "1.改进：UI",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.3/APP_3.1.3.ipa",
+          "size": 68742842,
+          "minOSVersion": "17.0"
         }
       ],
       "appPermissions": {
