@@ -2,7 +2,7 @@
 
 给 LiveContainer 用的 AltStore 格式源，和 INSAV、iPadn 官方源一个格式。加到 LiveContainer 的「源」里就能直接点安装 / 更新，不用再去 GitHub 翻。
 
-## 分类源（推荐：三个链接，覆盖全部九个 App）
+## 分类源（推荐：三个链接，覆盖全部十个 App）
 
 按类别分了三个源，加这三个就行，页面不长；以后加新 App 会按类别放进对应的源里。
 
@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 影音娱乐 | i短剧、PiliPlus、HentaiPark、GuoApp | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/yingyin-yule.json |
 | 阅读听书 | 随身听书、知乎 | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/yuedu-tingshu.json |
-| 实用工具 | Cloudn、iPadn | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/shiyong-gongju.json |
+| 实用工具 | Cloudn、iPadn、APP | https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/shiyong-gongju.json |
 
 点下面链接直接在 LiveContainer 里添加：
 
