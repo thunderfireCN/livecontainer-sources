@@ -55,30 +55,6 @@ APPS = [
         ),
     },
     {
-        # Upstream publishes iOS builds ONLY as prereleases, so
-        # /releases/latest (which skips prereleases) 404s for this repo.
-        # The list endpoint is used instead, picking the newest release
-        # that carries a .ipa asset (Android releases only have .apk).
-        # iOS tags carry a build suffix (v1.6b22), shown in the subtitle.
-        "file": "iduanju.json",
-        "upstream": "my-name-is-alan/iDuanJu",
-        "prerelease": True,
-        "version_template": "V{version}b{build}",
-        "name": "i短剧",
-        "identifier": "com.local.stv.source",
-        "developer": "my-name-is-alan",
-        "category": "entertainment",
-        "tint": "#2563EB",
-        "icon": "https://raw.githubusercontent.com/my-name-is-alan/iDuanJu/main/STV/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
-        "website": "https://github.com/my-name-is-alan/iDuanJu",
-        "description": (
-            "App 本身不托管任何内容，"
-            "数据由设备直接向各公开站点请求。本源由 Lyn 的公开仓库自动维护，"
-            "安装包为作者发布的未签名 IPA。注意：上游只发预发布版，"
-            "包名 com.local.STV，最低 iOS 18.0。"
-        ),
-    },
-    {
         "file": "piliplus.json",
         "upstream": "bggRGjQaUbCoE/PiliPlus",
         "name": "PiliPlus",
@@ -229,14 +205,33 @@ APPS = [
             "注意：包名 com.pxx917144686.App，最低 iOS 17.0。"
         ),
     },
+    {
+        # AirBeep：通话录音提示音开关（LinkPass888/AirBeep），
+        # 每版发 airbeep-vX.Y.Z-unsigned.ipa 未签名包。
+        # 2026-12-13 Lyn 定加回，进实用工具类。
+        "file": "airbeep.json",
+        "upstream": "LinkPass888/AirBeep",
+        "name": "AirBeep",
+        "identifier": "com.linkpass888.airbeep.source",
+        "developer": "LinkPass888",
+        "category": "utilities",
+        "tint": "#30D158",
+        "icon": "https://raw.githubusercontent.com/LinkPass888/AirBeep/main/airbeep/Assets.xcassets/AppIcon.appiconset/icon-light.png",
+        "website": "https://github.com/LinkPass888/AirBeep",
+        "description": (
+            "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。"
+            "注意：最低 iOS 18.1，支持范围 iOS/iPadOS 18.1–27.3，"
+            "依赖非公开系统行为，升级系统前先看上游说明。"
+        ),
+    },
 ]
 
 # Category sources (confirmed by Lyn 2026-12-01). Each category merges its
 # member apps' single-app JSONs into one source file, so LiveContainer
 # only needs three sources instead of eight.
-#   影音娱乐： i短剧 / PiliPlus / HentaiPark
+#   影音娱乐： PiliPlus / HentaiPark / GuoApp
 #   阅读听书： 随身听书 / 知乎
-#   实用工具： Cloudn / iPadn / APP
+#   实用工具： Cloudn / iPadn / APP / AirBeep
 # Adding a new app later: add its single-app entry to APPS first, then add
 # its file to the matching category's "members" list here. The daily sync
 # rebuilds the category files from the per-app files on disk.
@@ -245,7 +240,7 @@ CATEGORIES = [
         "file": "yingyin-yule.json",
         "name": "影音娱乐",
         "identifier": "cn.thunderfire.livecontainer.yingyin-yule",
-        "members": ["iduanju.json", "piliplus.json", "hentaipark.json", "guoapp.json"],
+        "members": ["piliplus.json", "hentaipark.json", "guoapp.json"],
     },
     {
         "file": "yuedu-tingshu.json",
@@ -257,7 +252,7 @@ CATEGORIES = [
         "file": "shiyong-gongju.json",
         "name": "实用工具",
         "identifier": "cn.thunderfire.livecontainer.shiyong-gongju",
-        "members": ["cloudn.json", "ipadn.json", "app.json"],
+        "members": ["cloudn.json", "ipadn.json", "app.json", "airbeep.json"],
     },
 ]
 
@@ -309,7 +304,7 @@ def pick_ipa(app, assets):
 def fetch_release(app):
     """Return (release, ipa_asset) for an app.
 
-    Normal repos use /releases/latest. Prerelease-only repos (iDuanJu)
+    Normal repos use /releases/latest. Prerelease-only repos
     and repos whose latest release may be another platform's build
     (D2R Mobile: tvOS/macOS) need the releases list, scanned
     newest-first for the first release carrying a matching .ipa asset.
@@ -327,7 +322,7 @@ def fetch_release(app):
 
 def display_version(app, entry):
     """Version string for the subtitle, e.g. 'V2.2.1'. Apps whose public
-    version carries a build suffix (iDuanJu tags like v1.6b22) set
+    version carries a build suffix (tags like v1.6b22) set
     version_template, e.g. 'V{version}b{build}' -> 'V1.6b22'.
     """
     tmpl = app.get("version_template", "V{version}")
