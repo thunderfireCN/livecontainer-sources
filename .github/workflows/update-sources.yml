@@ -49,6 +49,8 @@ jobs:
           python-version: '3.12'
       - name: Regenerate source JSONs from upstream releases
         if: steps.guard.outputs.skip != 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/update_sources.py
       - name: Commit if changed
         if: steps.guard.outputs.skip != 'true'
