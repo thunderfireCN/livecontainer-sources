@@ -2,7 +2,7 @@
   "name": "APP",
   "identifier": "com.pxx917144686.app.source",
   "sourceURL": "https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/app.json",
-  "subtitle": "最近更新: 26/12/13，版本: V3.1.5",
+  "subtitle": "最近更新: 26/12/14，版本: V3.1.6",
   "description": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：包名 com.pxx917144686.App，最低 iOS 17.0。",
   "iconURL": "https://raw.githubusercontent.com/pxx917144686/APP/main/APP/Resources/Assets.xcassets/AppIcon.appiconset/1024.png",
   "website": "https://github.com/pxx917144686/APP",
@@ -15,12 +15,21 @@
       "name": "APP",
       "bundleIdentifier": "com.pxx917144686.App",
       "developerName": "pxx917144686",
-      "subtitle": "最近更新: 26/12/13，版本: V3.1.5",
+      "subtitle": "最近更新: 26/12/14，版本: V3.1.6",
       "localizedDescription": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：包名 com.pxx917144686.App，最低 iOS 17.0。",
       "iconURL": "https://raw.githubusercontent.com/pxx917144686/APP/main/APP/Resources/Assets.xcassets/AppIcon.appiconset/1024.png",
       "tintColor": "#0A84FF",
       "category": "utilities",
       "versions": [
+        {
+          "version": "3.1.6",
+          "buildVersion": "1",
+          "date": "2026-12-14T01:11:36Z",
+          "localizedDescription": "```js\r\n\r\n1.改进：缓存预热（cache prewarming）下载任务-加载初始时间\r\n2.修改：一些细节\r\n\r\n```",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.6/APP_3.1.6.ipa",
+          "size": 74832004,
+          "minOSVersion": "17.0"
+        },
         {
           "version": "3.1.5",
           "buildVersion": "1",

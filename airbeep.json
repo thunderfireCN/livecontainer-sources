@@ -2,7 +2,7 @@
   "name": "AirBeep",
   "identifier": "com.linkpass888.airbeep.source",
   "sourceURL": "https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/airbeep.json",
-  "subtitle": "最近更新: 26/12/12，版本: V3.0.5",
+  "subtitle": "最近更新: 26/12/14，版本: V3.0.7",
   "description": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：最低 iOS 18.1，支持范围 iOS/iPadOS 18.1–27.3，依赖非公开系统行为，升级系统前先看上游说明。",
   "iconURL": "https://raw.githubusercontent.com/LinkPass888/AirBeep/main/airbeep/Assets.xcassets/AppIcon.appiconset/icon-light.png",
   "website": "https://github.com/LinkPass888/AirBeep",
@@ -15,12 +15,21 @@
       "name": "AirBeep",
       "bundleIdentifier": "com.linkpass888.airbeep",
       "developerName": "LinkPass888",
-      "subtitle": "最近更新: 26/12/12，版本: V3.0.5",
+      "subtitle": "最近更新: 26/12/14，版本: V3.0.7",
       "localizedDescription": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：最低 iOS 18.1，支持范围 iOS/iPadOS 18.1–27.3，依赖非公开系统行为，升级系统前先看上游说明。",
       "iconURL": "https://raw.githubusercontent.com/LinkPass888/AirBeep/main/airbeep/Assets.xcassets/AppIcon.appiconset/icon-light.png",
       "tintColor": "#30D158",
       "category": "utilities",
       "versions": [
+        {
+          "version": "3.0.7",
+          "buildVersion": "26",
+          "date": "2026-12-14T07:24:35Z",
+          "localizedDescription": "## [3.0.7] - 2026-12-14\r\n\r\n### English / Added\r\n- **Signature warning.** If the signed application-identifier does not match\r\n  the app's bundle id, a one-time alert says the two disagree and the app may\r\n  not work.\r\n\r\n### English / Fixed\r\n- **Works without iCloud Drive.** When the iCloud Drive carrier bookmark could\r\n  not be built, every operation failed. It now falls back to the app's own\r\n  container as the carrier, so iCloud Drive is no longer required.\r\n\r\n### English / Removed\r\n- The iCloud Drive hints on the home screen and in the notes below the\r\n  switches, which are no longer needed.\r\n\r\n---\r\n\r\n### 中文 / 新增\r\n- **签名提醒。** 当签名的证书 application-identifier 与软件 bundle identifier\r\n  不一致时，启动后会弹窗提示可能无法使用。\r\n\r\n### 中文 / 修复\r\n- **不依赖 iCloud 云盘。** 原先 iCloud 云盘的 carrier 书签建不出来时，\r\n  所有操作都会失败；现在改为回退到 App 自己的容器作为 carrier，\r\n  不再需要开启 iCloud 云盘。\r\n\r\n### 中文 / 移除\r\n- 首页和开关下方关于 iCloud 云盘的提示，已经不再需要。\r\n\r\n---\r\n\r\n**Requirements / 系统要求**：iOS/iPadOS 26.0 – 27.3 RC（之后的版本未经测试，但不拦截 / later versions untested, not blocked）。",
+          "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.7/airbeep-v3.0.7-unsigned.ipa",
+          "size": 256987,
+          "minOSVersion": "26.0"
+        },
         {
           "version": "3.0.5",
           "buildVersion": "19",
