@@ -2,12 +2,12 @@ name: Update sources
 
 on:
   schedule:
-    # Beijing 03:07 / 04:07 / 06:07 (= 19:07 / 20:07 / 22:07 UTC previous day).
-    # Off the top of the hour and repeated: GitHub delays/drops scheduled
-    # runs under load, script is idempotent.
-    - cron: '7 19 * * *'
-    - cron: '7 20 * * *'
-    - cron: '7 22 * * *'
+    # Same cadence as QX-RULES (owner, 2026-12-14): odd Beijing days
+    # 03:00 (= previous day 19:00 UTC, UTC even day-of-month; month-end
+    # occasionally 1 or 3 days apart). Muse triggers/verifies as the
+    # main path with up to 3 rounds; this schedule is only a backup and
+    # the guard below skips it if a run already succeeded today.
+    - cron: '0 19 2,4,6,8,10,12,14,16,18,20,22,24,26,28,30 * *'
   workflow_dispatch:
 
 permissions:
