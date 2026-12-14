@@ -434,10 +434,12 @@ def main():
     for app in APPS:
         try:
             rel, asset = fetch_release(app)
-        except (urllib.error.HTTPError, urllib.error.URLError) as e:
-            # One dead upstream (e.g. repo blocked/removed) must not kill
-            # the whole daily run; skip it and keep the others updating.
-            print(f"[{app['name']}] upstream unreachable ({e}), skipped")
+        except Exception as e:
+            # One dead upstream (e.g. repo blocked/removed) or a transient
+            # API error must not kill the whole daily run (2026-12-14: a
+            # 3-second failure mailed the owner, retry 7 min later passed);
+            # skip it and keep the others updating.
+            print(f"[{app['name']}] upstream check failed ({e!r}), skipped")
             continue
         if rel is None or asset is None:
             print(f"[{app['name']}] no .ipa release found, skipped")
@@ -448,9 +450,8 @@ def main():
             try:
                 urllib.request.urlretrieve(asset["browser_download_url"], ipa_path)
                 info = read_ipa_info(ipa_path)
-            except (urllib.error.HTTPError, urllib.error.URLError,
-                    zipfile.BadZipFile, RuntimeError) as e:
-                print(f"[{app['name']}] download/read failed ({e}), skipped")
+            except Exception as e:
+                print(f"[{app['name']}] download/read failed ({e!r}), skipped")
                 continue
             succeeded += 1
             if not info["bundle"] or not info["version"]:
