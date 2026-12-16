@@ -2,7 +2,7 @@
   "name": "APP",
   "identifier": "com.pxx917144686.app.source",
   "sourceURL": "https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/app.json",
-  "subtitle": "最近更新: 26/12/14，版本: V3.1.7",
+  "subtitle": "最近更新: 26/12/15，版本: V3.1.9",
   "description": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：包名 com.pxx917144686.App，最低 iOS 17.0。",
   "iconURL": "https://raw.githubusercontent.com/pxx917144686/APP/main/APP/Resources/Assets.xcassets/AppIcon.appiconset/1024.png",
   "website": "https://github.com/pxx917144686/APP",
@@ -15,12 +15,21 @@
       "name": "APP",
       "bundleIdentifier": "com.pxx917144686.App",
       "developerName": "pxx917144686",
-      "subtitle": "最近更新: 26/12/14，版本: V3.1.7",
+      "subtitle": "最近更新: 26/12/15，版本: V3.1.9",
       "localizedDescription": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：包名 com.pxx917144686.App，最低 iOS 17.0。",
       "iconURL": "https://raw.githubusercontent.com/pxx917144686/APP/main/APP/Resources/Assets.xcassets/AppIcon.appiconset/1024.png",
       "tintColor": "#0A84FF",
       "category": "utilities",
       "versions": [
+        {
+          "version": "3.1.9",
+          "buildVersion": "1",
+          "date": "2026-12-15T19:09:24Z",
+          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"1320\" height=\"2408\" alt=\"image\" src=\"https://github.com/user-attachments/assets/8447bc59-a1c1-4d3d-be11-05ecae2bdf76\" />",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.9/APP_3.1.9.ipa",
+          "size": 75021634,
+          "minOSVersion": "17.0"
+        },
         {
           "version": "3.1.7",
           "buildVersion": "1",
