@@ -2,7 +2,7 @@
   "name": "APP",
   "identifier": "com.pxx917144686.app.source",
   "sourceURL": "https://raw.githubusercontent.com/thunderfireCN/livecontainer-sources/main/app.json",
-  "subtitle": "最近更新: 26/12/22，版本: V3.3.0",
+  "subtitle": "最近更新: 26/12/24，版本: V3.3.1",
   "description": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：包名 com.pxx917144686.App，最低 iOS 17.0。",
   "iconURL": "https://raw.githubusercontent.com/pxx917144686/APP/main/APP/Resources/Assets.xcassets/AppIcon.appiconset/1024.png",
   "website": "https://github.com/pxx917144686/APP",
@@ -15,12 +15,21 @@
       "name": "APP",
       "bundleIdentifier": "com.pxx917144686.App",
       "developerName": "pxx917144686",
-      "subtitle": "最近更新: 26/12/22，版本: V3.3.0",
+      "subtitle": "最近更新: 26/12/24，版本: V3.3.1",
       "localizedDescription": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：包名 com.pxx917144686.App，最低 iOS 17.0。",
       "iconURL": "https://raw.githubusercontent.com/pxx917144686/APP/main/APP/Resources/Assets.xcassets/AppIcon.appiconset/1024.png",
       "tintColor": "#0A84FF",
       "category": "utilities",
       "versions": [
+        {
+          "version": "3.3.1",
+          "buildVersion": "1",
+          "date": "2026-12-24T08:52:22Z",
+          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e70bd4df-6535-41e5-96d2-13f3b6cef110\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/972dcc4f-c51b-49ba-a971-be2110e05f2e\" />",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.1/APP_3.3.1.ipa",
+          "size": 70117452,
+          "minOSVersion": "17.0"
+        },
         {
           "version": "3.3.0",
           "buildVersion": "1",
@@ -55,15 +64,6 @@
           "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"1320\" height=\"2408\" alt=\"image\" src=\"https://github.com/user-attachments/assets/8447bc59-a1c1-4d3d-be11-05ecae2bdf76\" />",
           "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.9/APP_3.1.9.ipa",
           "size": 75021634,
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "3.1.7",
-          "buildVersion": "1",
-          "date": "2026-12-14T18:51:24Z",
-          "localizedDescription": "```js\r\n\r\n1.新增：1～2个功能\r\n\r\n```\r\n<img width=\"1320\" height=\"2682\" alt=\"image\" src=\"https://github.com/user-attachments/assets/bb8155ee-7104-42f9-bba5-28772414326d\" />",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.7/APP_3.1.7.ipa",
-          "size": 75002741,
           "minOSVersion": "17.0"
         }
       ],
