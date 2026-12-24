@@ -224,6 +224,26 @@ APPS = [
             "依赖非公开系统行为，升级系统前先看上游说明。"
         ),
     },
+    {
+        # WQFiles：文件管理/缓存清理（kolbicz/WQFiles），GPL-3.0 开源，
+        # 每版发 WQFiles.ipa 未签名包，另有 WQFiles-trollstore.tipa
+        # （TrollStore 版）必须排除。2026-12-24 Lyn 定加，进实用工具类，
+        # 装 LiveContainer 只用清理缓存。
+        "file": "wqfiles.json",
+        "upstream": "kolbicz/WQFiles",
+        "asset_exclude_substr": "trollstore",
+        "name": "WQFiles",
+        "identifier": "com.kolbicz.wqfiles.source",
+        "developer": "kolbicz",
+        "category": "utilities",
+        "tint": "#0A84FF",
+        "icon": "https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
+        "website": "https://github.com/kolbicz/WQFiles",
+        "description": (
+            "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。"
+            "注意：最低 iOS 15.0。"
+        ),
+    },
 ]
 
 # Category sources (confirmed by Lyn 2026-12-01). Each category merges its
@@ -231,7 +251,7 @@ APPS = [
 # only needs three sources instead of eight.
 #   影音娱乐： PiliPlus / HentaiPark / GuoApp
 #   阅读听书： 随身听书 / 知乎
-#   实用工具： Cloudn / iPadn / APP / AirBeep
+#   实用工具： Cloudn / iPadn / APP / AirBeep / WQFiles
 # Adding a new app later: add its single-app entry to APPS first, then add
 # its file to the matching category's "members" list here. The daily sync
 # rebuilds the category files from the per-app files on disk.
@@ -252,7 +272,7 @@ CATEGORIES = [
         "file": "shiyong-gongju.json",
         "name": "实用工具",
         "identifier": "cn.thunderfire.livecontainer.shiyong-gongju",
-        "members": ["cloudn.json", "ipadn.json", "app.json", "airbeep.json"],
+        "members": ["cloudn.json", "ipadn.json", "app.json", "airbeep.json", "wqfiles.json"],
     },
 ]
 
