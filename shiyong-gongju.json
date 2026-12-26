@@ -95,12 +95,21 @@
       "name": "APP",
       "bundleIdentifier": "com.pxx917144686.App",
       "developerName": "pxx917144686",
-      "subtitle": "最近更新: 26/12/24，版本: V3.3.1",
+      "subtitle": "最近更新: 26/12/26，版本: V3.3.4",
       "localizedDescription": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：包名 com.pxx917144686.App，最低 iOS 17.0。",
       "iconURL": "https://raw.githubusercontent.com/pxx917144686/APP/main/APP/Resources/Assets.xcassets/AppIcon.appiconset/1024.png",
       "tintColor": "#0A84FF",
       "category": "utilities",
       "versions": [
+        {
+          "version": "3.3.4",
+          "buildVersion": "1",
+          "date": "2026-12-26T09:57:05Z",
+          "localizedDescription": "```js\r\n\r\n1.改进：TF页的ipa下载器，从 Swift 改成 Rust\r\n\r\n```",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.4/APP_3.3.4.ipa",
+          "size": 70370411,
+          "minOSVersion": "17.0"
+        },
         {
           "version": "3.3.1",
           "buildVersion": "1",
@@ -135,15 +144,6 @@
           "localizedDescription": "```js\r\n\r\n1.调整：改动几处UI元素的细节\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f7e009df-4677-4798-8328-ef7fbfae2181\" />\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/7a55f5ad-b356-4164-8cb2-26be72517fcc\" />",
           "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.2.3/APP_3.2.3.ipa",
           "size": 75418082,
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "3.1.9",
-          "buildVersion": "1",
-          "date": "2026-12-15T19:09:24Z",
-          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"1320\" height=\"2408\" alt=\"image\" src=\"https://github.com/user-attachments/assets/8447bc59-a1c1-4d3d-be11-05ecae2bdf76\" />",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.9/APP_3.1.9.ipa",
-          "size": 75021634,
           "minOSVersion": "17.0"
         }
       ],
@@ -199,12 +199,21 @@
       "name": "WQFiles",
       "bundleIdentifier": "cz.kolbi.wqfiles",
       "developerName": "kolbicz",
-      "subtitle": "最近更新: 26/12/24，版本: V0.9.92",
+      "subtitle": "最近更新: 26/12/25，版本: V0.9.93",
       "localizedDescription": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：最低 iOS 15.0。",
       "iconURL": "https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
       "tintColor": "#0A84FF",
       "category": "utilities",
       "versions": [
+        {
+          "version": "0.9.93",
+          "buildVersion": "162",
+          "date": "2026-12-25T22:20:46Z",
+          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and later it needs a FileProvider carrier, which WQ Files now sets up by itself. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.93\n\nhotd0g no longer depends on finding a suitable folder on your device, so you shouldn't have to choose one in Local Setup any more. On iOS 26, WQ Files recognizes almost all app extensions. Full-screen pictures no longer have a ✕ over them. The text editor has line numbers, and you can create new files.\n\n## New\n\n- **Line numbers (#148):** the text editor shows the number of each line on the left, also for plists opened as text. A long line that wraps has one number. The numbers aren't part of the text, so they are never copied or saved.\n- **New File (#148):** a folder's ••• menu now has **New File** next to **New Folder**. It creates an empty file with the name you type; tap the file to write in it. An existing file is never replaced.\n\n## Improved\n\n- **hotd0g without choosing a folder:** on iOS 18 and later, hotd0g needs a so-called carrier. On iOS 15, 16 and 17 it works without one, and on iOS 26 and iOS 27 up to 27.3 beta 1 worse_query usually does the work, so hotd0g is rarely needed there. WQ Files already looked for one in its own Documents folder and in iCloud Drive. If neither works, it now makes a placeholder itself.\n  - Tested on iOS 15.8.8, 16.4, 17.3.1, 18.5, 26.7.1, 27.2.1 and 27.3.1.\n  - The placeholder is used only if it really opens the app folders. Otherwise you can still choose a folder in **Settings → Troubleshooting → hotd0g Local Setup**.\n  - If hotd0g already worked for you, nothing changes.\n- **Nothing covers a picture (#144):** the ✕ on full-screen pictures is gone. Close a picture by swiping from the left edge, or tap once and use the back arrow. If it isn't zoomed, you can also pull it down. With VoiceOver on, the ✕ stays.\n- **Rename is on the left swipe (#145):** swiping a file or folder left now shows **Delete** and **Rename**. Swiping right no longer shows Rename, so on iOS 26 and later it goes back to the previous folder, wherever you swipe.\n- **Protected photo and music folders:** `DCIM`, `PhotoData` and `iTunes_Control` in `/private/var/mobile/Media` hold your photos, videos, synced music and ringtones. WQ Files no longer deletes, moves or renames these folders. You can still delete what's inside, but WQ Files warns you first.\n\n## Fixed\n\n- **Leaving a zoomed picture:** swiping from the left edge now goes back there too. Before, it only moved the picture.\n- **App extensions on iOS",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.93/WQFiles.ipa",
+          "size": 4409193,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "0.9.92",
           "buildVersion": "161",
