@@ -95,12 +95,21 @@
       "name": "APP",
       "bundleIdentifier": "com.pxx917144686.App",
       "developerName": "pxx917144686",
-      "subtitle": "最近更新: 26/12/26，版本: V3.3.4",
+      "subtitle": "最近更新: 26/12/28，版本: V3.3.5",
       "localizedDescription": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：包名 com.pxx917144686.App，最低 iOS 17.0。",
       "iconURL": "https://raw.githubusercontent.com/pxx917144686/APP/main/APP/Resources/Assets.xcassets/AppIcon.appiconset/1024.png",
       "tintColor": "#0A84FF",
       "category": "utilities",
       "versions": [
+        {
+          "version": "3.3.5",
+          "buildVersion": "1",
+          "date": "2026-12-28T04:15:36Z",
+          "localizedDescription": "```js\r\n\r\n1.搜索页：下架记录-返回错误（没有清空 legacyResults下架应用结果）\r\n2.TF页：下载ipa，提升加载速度\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e6137cde-3e3f-4ce3-93cf-f24d150593c8\" />",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.5/APP_3.4.5.ipa",
+          "size": 69128217,
+          "minOSVersion": "17.0"
+        },
         {
           "version": "3.3.4",
           "buildVersion": "1",
@@ -135,15 +144,6 @@
           "localizedDescription": "```js\r\n\r\n1.解决：解决几处已知问题\r\n2.新增：TF页-更多“历史版本” 【使用IDA pro 分析了一下 Mac版的TestFlight，找了找需要的东西。初步实现功能，功能还需要完善】\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/efc2dad1-3986-40ce-b1fd-9ab0003da886\" />\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/5c67a4a2-b625-4d68-9eb5-cfbb3db4c90e\" />\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/19937666-849c-4aa1-9013-e626bd7941a8\" />",
           "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.2.6/APP_3.2.6.ipa",
           "size": 70396121,
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "3.2.3",
-          "buildVersion": "1",
-          "date": "2026-12-18T14:55:37Z",
-          "localizedDescription": "```js\r\n\r\n1.调整：改动几处UI元素的细节\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f7e009df-4677-4798-8328-ef7fbfae2181\" />\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/7a55f5ad-b356-4164-8cb2-26be72517fcc\" />",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.2.3/APP_3.2.3.ipa",
-          "size": 75418082,
           "minOSVersion": "17.0"
         }
       ],
@@ -199,12 +199,21 @@
       "name": "WQFiles",
       "bundleIdentifier": "cz.kolbi.wqfiles",
       "developerName": "kolbicz",
-      "subtitle": "最近更新: 26/12/25，版本: V0.9.93",
+      "subtitle": "最近更新: 26/12/27，版本: V0.9.94",
       "localizedDescription": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：最低 iOS 15.0。",
       "iconURL": "https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
       "tintColor": "#0A84FF",
       "category": "utilities",
       "versions": [
+        {
+          "version": "0.9.94",
+          "buildVersion": "163",
+          "date": "2026-12-27T15:44:10Z",
+          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and later it needs a FileProvider carrier, which WQ Files now sets up by itself. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.94\n\nYour photo, music and ringtone folders are better protected. You can delete photos and videos through the Photos library, so no thumbnail stays behind. Videos open without controls over them, and hotd0g Local Setup is now a simple check.\n\n## New\n\n- **Delete from Photos (#149):** when you delete photos or videos in `DCIM`, you can now choose **Delete from Photos**. It deletes them through the Photos library, so no thumbnail stays behind.\n  - iOS asks for access to your photos the first time and confirms each delete.\n  - The item moves to Recently Deleted in the Photos app, and iOS removes its file about 30 days later.\n  - With iCloud Photos, it is deleted on all your devices.\n\n## Improved\n\n- **Photo and music folders (#147):** WQ Files no longer deletes any folder inside `DCIM`, `PhotoData` or `iTunes_Control` in `/private/var/mobile/Media`, such as `100APPLE` or `Ringtones`. Before, only these three folders themselves were protected. `Purchases`, `Recordings` and `Books` can't be deleted as a whole either. This also applies to shortcuts. You can still delete single files.\n- **Opening Media (#147):** with **Automatic**, WQ Files now tries hotd0g first for `/private/var/mobile/Media`. Unlike worse_query, it doesn't need a temporary link to the folder.\n- **Cleaning in the Log (#147):** the Log now names each app or folder the Cache Cleaner cleaned, and how much was freed. **Clean All App Caches** in Shortcuts logs each app it freed space from.\n- **Videos open without controls (#144):** tap once to show them. Swipe down to close the video.\n- **Check hotd0g (#151):** this replaces **hotd0g Local Setup** in **Settings → Troubleshooting**. It tests whether hotd0g can open the app folders, and asks you for a folder only if WQ Files couldn't set it up by itself.\n\n## Fixed\n\n- **\"No access\" on files you can unlock (#152):** some apps take away the read permission of their own files. WQ Files said that no app without root could open them. It now tells you which permissions to set.\n\n## Credit\n\nBionicblood reported the video controls ([#144](https://github.com/kolbicz/WQFiles/issues/144)) and the leftover thumbnails ([#149](https://github.com/kolbicz/WQFiles/issues/149)). free-as-bird reported the problems with Local Setup ([#151](https://github.com/kolbicz/WQFiles/issues/151)) and the wrong message ([#152](https://github.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.94/WQFiles.ipa",
+          "size": 4429123,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "0.9.93",
           "buildVersion": "162",
