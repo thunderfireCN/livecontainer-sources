@@ -16,12 +16,21 @@
       "name": "PiliPlus",
       "bundleIdentifier": "com.example.piliplus",
       "developerName": "bggRGjQaUbCoE",
-      "subtitle": "最近更新: 26/12/27，版本: V2.2.2",
+      "subtitle": "最近更新: 26/12/30，版本: V2.2.2",
       "localizedDescription": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：包名 com.example.piliplus，最低 iOS 15.0。",
       "iconURL": "https://raw.githubusercontent.com/bggRGjQaUbCoE/PiliPlus/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "tintColor": "#FB7299",
       "category": "entertainment",
       "versions": [
+        {
+          "version": "2.2.2",
+          "buildVersion": "5765",
+          "date": "2026-12-30T06:08:53Z",
+          "localizedDescription": "修复直播间点赞 #3857\r\n修复 #3831 #3842 #3847\r\n修复重载评论时回顶 #3867\r\n修复 bug #3879 by @qianyouwu\r\n修复`粗体`跟随自定义字体粗细 #3805\r\n修复 DLNA, test #3822 by @qwe795138426\r\n修复 iOS 27 滑动卡顿 #3886 by @yddxyi\r\n修复下载文件写入方式 #3827 by @huocai250\r\n修复动态加载检查 offset #3828 by @huocai250\r\n修复登录输入时错误隐藏输入法 #3869 by @xiaquwan1001\r\n修复图片大图链接，支持关闭查看大图时显示加载进度条 #3868\r\n修复 WBI key #3826 by @huocai250 #3889 by @MiohalationM\r\n修复空检查 #3875 by @MiohalationM #3891 by @xiaquwan1001\r\n修复返回上一个视频后，晚到的播放地址不再替换当前视频 #3830 by @ShionjiArt\r\n\r\n桌面端隐藏标题栏时支持拖拽窗口 #3367\r\n增加 AppStream metainfo 文件 #3834 by @guoyunhe\r\n番剧复制链接时可选是否带播放进度 #3862 by @mmy-001\r\n本地黑名单UID框支持换行符分隔导入多条UID #3839 by @AoiAihana\r\n搜索放开结束时间可选范围，自动重置未改动起始时间 #3860 by @Alann454",
+          "downloadURL": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre3/PiliPlus_ios_2.2.2%2B5765.ipa",
+          "size": 25433314,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "2.2.2",
           "buildVersion": "5726",
@@ -59,12 +68,21 @@
       "name": "HentaiPark",
       "bundleIdentifier": "com.hentaipark.hentaiPark",
       "developerName": "twobirdsfly",
-      "subtitle": "最近更新: 26/12/27，版本: V0.18.6",
+      "subtitle": "最近更新: 26/12/29，版本: V0.19.1",
       "localizedDescription": "本源由 Lyn 的公开仓库自动维护，安装包为作者发布的未签名 IPA。注意：包名 com.hentaipark.hentaiPark，最低 iOS 15.0。",
       "iconURL": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/main/assets/branding/app_icon.png",
       "tintColor": "#C06040",
       "category": "entertainment",
       "versions": [
+        {
+          "version": "0.19.1",
+          "buildVersion": "106",
+          "date": "2026-12-29T12:39:21Z",
+          "localizedDescription": "## 中文\n\n### 改进\n\n- Web 验证窗口会提示页面是否就绪，并区分需要登录、访问被拒绝和请求过于频繁等情况。连接短暂中断后，窗口会尝试恢复画面。\n- Web 会给加载较慢的验证页面更多时间。完成验证后，可在原页面重试受阻的读取，搜索时保留其他结果和翻页位置。\n- Web 连续浏览同一站点时会减少重复加载。站点要求稍后再试时，应用会在等待期间减少重复请求。\n\n### 修复\n\n- 修复了 Web 同时加载多个页面或翻页时，部分站点的会话可能意外失效的问题。\n- 修复了 Web 加载封面时可能清除同一站点其他页面登录状态的问题。\n- 修复了 Web 可能将含有隐藏验证组件的正常页面误判为需要验证的问题。\n\n## English\n\n### Improvements\n\n- The Web verification window now tells you when a page is ready and distinguishes sign-in requests, access denials and rate limits. It also tries to restore the view after a brief disconnection.\n- Web gives slow verification pages more time to load. After verification, you can retry the interrupted request without losing other search results or your place in the list.\n- Web reloads fewer pages as you browse a site and reduces repeat requests when the site asks you to wait.\n\n### Fixes\n\n- Fixed an issue that could cause Web to lose a site session when loading several pages at once or moving to the next page.\n- Fixed an issue where loading cover images on Web could sign you out of other pages on the same site.\n- Fixed an issue where Web could prompt for verification on a normal page with a hidden verification widget.",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.19.1/HentaiPark-0.19.1-106-ios-arm64-unsigned.ipa",
+          "size": 22183600,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "0.18.6",
           "buildVersion": "104",
@@ -99,15 +117,6 @@
           "localizedDescription": "## 中文\r\n\r\n### 新功能\r\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\r\n\r\n### 修复\r\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\r\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\r\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\r\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\r\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\r\n\r\n### 插件更新\r\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\r\n\r\n### 注意事项\r\n- 如果旧版应用提示“软件版本信息无效”，请从本次 GitHub 发布页下载适合设备的安装包并覆盖安装。\r\n\r\n## English\r\n\r\n### New\r\n- On Android, play all videos from a Pornhub creator in their original order, or resume the queue and playback position from your library. In incognito mode, your queue position is kept only for the current session.\r\n\r\n### Fixes\r\n- Opening the license page no longer switches the interface to English. Worldbook terms now update when the app follows a system language change.\r\n- Fixed an error that reported invalid version information when checking for app updates.\r\n- Fixed playback links failing to load for some AI dramas on Windows and restored the original error message when a site request fails.\r\n- Fixed a Windows shutdown hang that could occur after opening a site.\r\n- Windows shortcuts, the taskbar, the title bar and the installer now show the app icon.\r\n\r\n### Plugin updates\r\n- Pornhub 0.0.14 supports browsing a creator’s full video list page by page.\r\n\r\n### Notes\r\n- If an older version reports invalid version information, download the package for your device from this GitHub release and install it over your existing copy.",
           "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
           "size": 18053575,
-          "minOSVersion": "15.0"
-        },
-        {
-          "version": "0.16.1",
-          "buildVersion": "90",
-          "date": "2026-12-07T17:03:44Z",
-          "localizedDescription": "## 中文\n\n### 新功能\n\n- 每个站点都可以单独设置 User-Agent、添加 HTTPS 请求头和手动导入 Cookie。\n\n### 修复\n\n- 修复 iOS 打开 91 视频等站点时，完成原站验证后仍无法重新读取内容的问题。\n- 修复 SWAG 短视频在原生播放器中可能一直停在首帧或无法起播的问题。\n\n## English\n\n### New\n\n- Each site now has settings for a custom User-Agent, HTTPS request headers, and manual cookie import.\n\n### Fixes\n\n- Fixed an issue on iOS where content from sites such as 91porn could still fail to load after completing site verification.\n- Fixed SWAG short videos getting stuck on the first frame or failing to start in the native player.",
-          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.16.1/HentaiPark-0.16.1-90-ios-arm64-unsigned.ipa",
-          "size": 15545295,
           "minOSVersion": "15.0"
         }
       ],
